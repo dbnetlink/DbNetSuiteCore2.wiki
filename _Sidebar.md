@@ -1,5 +1,5 @@
 1.  [Getting Started](Home)
-2.  [Installation Guide](Installation-Guide)
+2.  [Installation Guide](Installation)
     * [Prerequisites](Prerequisites)
     * [Setup Steps](Setup-Steps)
 3.  [Configuration](Configuration)
