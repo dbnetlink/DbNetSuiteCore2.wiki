@@ -1,7 +1,6 @@
 * [Overview](Overview)
 * [Installation Guide](Installation)
-* [Configuration](Configuration)
-* [Troubleshooting](Troubleshooting)
+* [Usage](Usage)
 * [Components](Components)
   * [Grid Component](Grid)
   * [Form Component](Form)
