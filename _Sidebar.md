@@ -1,4 +1,4 @@
-1.  [Getting Started](Home)
+1.  [Overview](Overview)
 2.  [Installation Guide](Installation)
     * [Prerequisites](Prerequisites)
     * [Setup Steps](Setup-Steps)
