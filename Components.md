@@ -7,4 +7,4 @@ The Grid control is a data grid component than can be created from multiple type
 The Form control is a HTML based edit component that will generate an editable for a database table with the ability to update, insert and delete records from a table. Changes made can be fully validated including custom server-side validation via plugin modules
 
 # Select Control
-The Select control is a simple selection component based on the HTML <select> control
+The Select control is a simple selection component based on the HTML `<select>` control
