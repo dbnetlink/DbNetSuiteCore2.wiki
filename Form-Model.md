@@ -217,3 +217,32 @@ Specifies the position or absence of the Grid toolbar. Default is Top
 invoiceLineGridModel.ToolbarPosition = ToolbarPosition.Hidden;
 ...
 ```
+
+## Methods
+## Bind (FormClientEvent [eventType](https://github.com/v1/docs/formmodel-enums#FormClientEvent), string methodName)
+The Bind method allows a client-side event to be linked to a JavaScript method using the name of that method
+
+```c#
+...
+productForm.Bind(FormClientEvent.ValidateUpdate,"validateReOrderLevel");
+productForm.Bind(FormClientEvent.ValidateDelete,"validateDelete");
+...
+```
+```js
+...
+function validateReOrderLevel(formControl, args) {
+    if (formControl.formControlValue("discontinued") && formControl.formControlValue("ReorderLevel") > 0) {
+        formControl.highlightError("discontinued");
+        formControl.highlightError("ReorderLevel");
+        args.message = `Re-order level must be zero for discontinued products`;
+    }
+}
+
+function validateDelete(formControl, args) {
+    if (formControl.formControlDbValue("discontinued") == false) {
+        formControl.highlightError("discontinued");
+        args.message = `Only discontinued products can be deleted`;
+    }
+}
+...
+```
