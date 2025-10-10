@@ -21,4 +21,7 @@
       * [Methods](Form-Model#Methods)
       * [Events](Form-Model#Events)
       * [Events](Form-Model#Enums)
+    * [FormColumn](Form-Column)
+      * [Constructor](Form-Column#Constructor)
+      * [Properties](Form-Column#Properties)
   * [Select Component](Select)
