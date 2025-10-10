@@ -102,8 +102,8 @@ var ordersForm = new FormModel(DataSourceType.MongoDB, "mongodb://localhost:2701
 #### File System
 The FileSystem data source is not supported by the Form control
 
-# Properties
-## Caption (string)
+## Properties
+### Caption (string)
 Add a caption (title) to form control
 ```csharp
 ...
@@ -112,7 +112,7 @@ customerForm.Caption = "Customers";
 ```
 
 
-## ClientEvents (Dictionary<FormClientEvent, string>)
+### ClientEvents (Dictionary<FormClientEvent, string>)
 Assigns the name of client-side method invoked in response to the type of event specified. Details of the different types of event can be found here
 ```csharp
 ...
@@ -132,7 +132,7 @@ productForm.ClientEvents[FormClientEvent.ValidateUpdate] = "validateReOrderLevel
 ```
 Client-side events are covered more fully in the Events and Client-side API sections
 
-## Columns (IEnumerable<FormColumn>)
+### Columns (IEnumerable<FormColumn>)
 The Columns property allows you to define the table columns that will editable in the form. Each column is defined using the FormColumn object which allows properties to be associated with the column.
 ```csharp
 ...
@@ -151,15 +151,15 @@ The Columns property allows you to define the table columns that will editable i
  };
 ...
 ```
-## DatabaseName (string)
+### DatabaseName (string)
 Specifies the name of the MongoDB database. MongoDB only.
 ```csharp
 var moviesForm = new FormModel(DataSourceType.MongoDB, "MongoDb(remote)", "movies") { DatabaseName = "sample_mflix" };
 ```
-## Delete (bool)
+### Delete (bool)
 Setting the Delete property to true adds a button to the toolbar that allows a user to delete the current record. The user is always asked to confirm the deletion.
 
-## FixedFilter (string)
+### FixedFilter (string)
 Defines a filter that restricts the rows returned to the form. All searching in the form is in the context of this filter. For RDBMS data sources the property can used in conjunction with the FixedFilterParameters property which makes it easier to use non-string data types such as dates in the filter
 ```csharp
 ...
@@ -174,7 +174,7 @@ customersForm.FixedFilter = "{\"Country\": {\"$eq\": \"USA\"}}"; // Country = 'U
 customersForm.FixedFilter = "{\"CompanyName\": {\"$regex\": \"^b\", \"$options\": \"i\"}}"; // Company name starts with 'b'
 ...
 ```
-## FixedFilterParameters (List<DbParameter>)
+### FixedFilterParameters (List<DbParameter>)
 Used in conjunction with the FixedFilter property to supply a parameterised filter which makes it easier to define filter values such as dates
 ```csharp
 ...
@@ -183,10 +183,10 @@ invoiceForm.FixedFilterParameters = new List<DbParameter>() { new DbParameter("@
 ...
 ```
 FixedFilterParameters is only supported for the MSSQL, MySql, PostgreSql and SQLite data source types.
-## Insert (bool)
+### Insert (bool)
 Setting the Insert property to true adds a button to the toolbar that allows a user to add a new record to the table.
 
-## LayoutColumns (int)
+### LayoutColumns (int)
 The individual form controls are presented using the CSS grid system which allows for a large degree of flexibility in the layout. By default the form is laid out using 4 columns but this can be changed using the LayoutColumns property. Individual controls can use the ColSpan and RowSpan properties to increase the amount of space that control takes in the layout.
 
 In the example below the number of LayoutColumns is set to 3 and the Title, Address and Notes fields have been made larger through use of the ColSpan property
@@ -213,7 +213,7 @@ employeeForm.Columns = new List<FormColumn>()
     new FormColumn("Extension"),      
 };
 ```
-## LinkedControl (ComponentModel)
+### LinkedControl (ComponentModel)
 The **LinkedControl **property allows a child control (form or grid) to be linked to the form. The parent form must define a column as a PrimaryKey and child control must define the column to be matched against as a ForeignKey
 
 ```csharp
@@ -246,7 +246,7 @@ Note that the constructor for the child control models only require the table/vi
 
 It is possible to assign more than one child control to a parent form
 
-## QueryLimit (Int32)
+### QueryLimit (Int32)
 Limits the number of rows return by the form control. If the limit is reached a message is displayed in the toolbar
 ```csharp
 ...
@@ -254,7 +254,7 @@ moviesForm.QueryLimit = 200;
 ...
 ```
 
-## ReadOnly (boolean)
+### ReadOnly (boolean)
 
 Setting the ReadOnly property to true will override any other settings and make the form read only and prevent any updates. This can be useful if for example you wanted to prevent some users from being able to apply updates.
 ```csharp
@@ -262,10 +262,10 @@ Setting the ReadOnly property to true will override any other settings and make 
 customerForm.ReadOnly = (user.Role != "admin");
 ...
 ```
-## Search (bool)
+### Search (bool)
 Controls the availability of the Search Dialog button in the toolbar. Set to true by default. The columns that appear in the search dialog are controlled by the grid column Search property.
 
-## ToolbarPosition (ToolbarPosition)
+### ToolbarPosition (ToolbarPosition)
 Specifies the position or absence of the Grid toolbar. Default is Top
 ```csharp
 ...
