@@ -8,7 +8,6 @@ For example, below are 2 linked forms used to maintain customers and their order
 
 
 This example was created with the following code
-````
 ```csharp
 @{
     var customerForm = new FormModel(DataSourceType.SQLite, "FormNorthwind(sqlite)", "Customers") { Insert = true, Delete = true, Caption = "Customers" };
@@ -50,7 +49,7 @@ This example was created with the following code
     @(await new DbNetSuiteCore.Control(HttpContext).Render(orderForm))
 }
 ```
-````
+
 Creating Form components requires the configuration of 2 types of object, the [FormModel](https://github.com/v1/docs/constructors) and the [FormColumn](https://github.com/v1/docs/constructors-1)
 
 ## Form Model
