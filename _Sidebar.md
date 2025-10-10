@@ -3,5 +3,7 @@
 * [Usage](Usage)
 * [Components](Components)
   * [Grid Component](Grid)
+    * [Overview](Grid#Overview)
+    * [Grid Model](Grid#Grid-Model)
   * [Form Component](Form-Component)
   * [Select Component](Select)
