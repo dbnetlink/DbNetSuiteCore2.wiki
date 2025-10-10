@@ -57,7 +57,7 @@ var productColumns = new List<GridColumn>
     new GridColumn("(UnitPrice*Quantity)", "Price") {Format = "c", Aggregate = AggregateType.Sum, DataType = typeof(Decimal)},
 };
 ...
-```c#
+```
 In the example above the data will be grouped by ProductName with summary values provided for the aggregated columns
 
 ### DataType (Type)
