@@ -18,7 +18,7 @@ For relational databases (MSSQLServer, PostgreSQL, MySQL and SQLite) the constru
 
 For stored procedures there is an optional 4th parameters where the parameters stored procedure is supplied.
 
-parameters (List) - A list of named parameters with values expected by the stored procedure. If the stored procedure does not have any parameters an empty list should be supplied.
+* parameters (List) - A list of named parameters with values expected by the stored procedure. If the stored procedure does not have any parameters an empty list should be supplied.
 
 See below for examples of constructors
 
