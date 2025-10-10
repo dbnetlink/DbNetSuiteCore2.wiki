@@ -80,7 +80,7 @@ The constructor for MongoDB is similar to that for relational databases except t
 * connectionAlias (string) - The connection to the MongoDB server (either as a connection alias or the full url)
 * tableName (string) - The name of the MongoDB database collection
 
-In addition the name of the MongoDB database must be supplied in the additional [DatabaseName](#DatabaseName-(string)) property.
+In addition the name of the MongoDB database must be supplied in the additional [DatabaseName](#DatabaseName-string) property.
 
 ```c#
 ...
