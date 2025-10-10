@@ -73,7 +73,7 @@ They can be grouped by the type of data source used as follows:
 * MongoDB
 * File System
 
-#### MSSQL, PostgreSQL, MySQL and SQLite
+#### Relational Database (MSSQL, PostgreSQL, MySQL and SQLite)
 For relational databases (MSSQLServer, PostgreSQL, MySQL and SQLite) the constructor always has the following 3 arguments (or 4 if passing parameters to a stored procedure)
 
 dataSourceType (DataSourceType enum) - The type of database (MSSQLServer, PostgreSQL, MySQL and SQLite)
