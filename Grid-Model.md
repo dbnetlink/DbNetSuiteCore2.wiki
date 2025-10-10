@@ -486,3 +486,197 @@ function highlightDiscontinued(gridControl, row) {
 }
 ...
 ```
+## Enums
+### AggregateType
+Defines the type of Aggregate associated with a [GridColumn](https://github.com/v1/docs/properties-1)
+
+* None
+* Sum
+* Avg
+* Min
+* Max
+* Count
+```c#
+...
+new GridColumn("ProductName", "Product"),
+new GridColumn("UnitPrice", "Unit Price") {Format = "c", Aggregate = AggregateType.Sum},
+new GridColumn("Quantity", "Qty") {Aggregate = AggregateType.Sum},
+new GridColumn("(UnitPrice*Quantity)", "Price") {Format = "c", Aggregate = AggregateType.Sum},
+...
+```
+### DataSourceType
+Defines the type of data source used for the control
+
+* SQLite
+* MSSQL
+* JSON
+* FileSystem
+* MySql
+* PostgreSql
+* Oracle
+* Excel
+* MongoDB
+```c#
+...
+var employeeGrid = new GridModel(DataSourceType.MSSQL, "AdventureWorks", "HumanResources.Employee");
+...
+var employeeGrid = new GridModel(DataSourceType.PostgreSql, "Chinook", "Employees");
+...
+var superstoreGrid = new GridModel(DataSourceType.Excel, "/data/excel/stats.xlsx", "sheet5");
+...
+var designImagesGrid = new GridModel(DataSourceType.FileSystem, "/Images/Products/Designs");
+...
+var ordersGrid = new GridModel(DataSourceType.MongoDB, "mongodb://localhost:27017/", "Orders") { DatabaseName = "Northwind" };
+...
+```
+### FileSystemColumn
+Used to define the columns used with the FileSystem data source type
+
+* Icon
+* Name
+* LastModified
+* IsDirectory
+* Length
+* Extension
+* Content
+* Folder
+* Path
+```c#
+...
+var samplesGrid = new GridModel(DataSourceType.FileSystem, "../Pages") { FixedFilter = "(IsDirectory = 1 or Name like '%.cshtml') and Name not in ('Shared','_ViewStart.cshtml','index.cshtml')" };
+samplesGrid.Columns = new List<GridColumn>()
+{
+    new GridColumn(FileSystemColumn.Name.ToString()),
+    new GridColumn(FileSystemColumn.Content.ToString(), "Summary") { RegularExpression = "<p data-summary>(.*?)</p>"}
+}; 
+...
+```
+### FilterType
+Defines the type of Aggregate associated with a Filter
+
+* None
+* Default
+* Distinct
+```c#
+...
+new GridColumn("Country") { Filter = FilterType.Distinct},
+...
+new GridColumn("SupplierID","Supplier") { Lookup = new Lookup("Suppliers", "SupplierId", "CompanyName"), Filter = FilterType.Default },
+new GridColumn("CategoryID","Category") { Lookup = new Lookup("Categories", "CategoryID", "CategoryName"), Filter = FilterType.Default },
+...
+```
+### GridClientEvent
+Defines the type of client-side event when linking client-side methods to grid events.
+
+* Initialised
+* PageLoaded
+* RowSelected
+* CellTransform
+* RowTransform
+* SelectedRowsUpdated
+* ViewDialogUpdated
+* FileDownload
+```c#
+...
+gridModel.ClientEvents[GridClientEvent.CellTransform] = "createLink";
+...
+gridModel.ClientEvents[GridClientEvent.FileDownload] = "setFileName";
+...
+```
+### HeadingMode
+Defines the display and behaviour of Headings
+
+* Normal
+* Frozen
+* Hidden
+```c#
+...
+invoiceGrid.HeadingMode = HeadingMode.Frozen;
+...
+```
+### MultiRowSelectLocation
+Defines the side of the grid on which the multiple row selection checkboxes are rendered
+
+* None
+* Left
+* Right
+```c#
+...
+invoiceGrid.MultiRowSelectLocation = MultiRowSelectLocation.Right;
+...
+```
+### RowSelection
+Controls the behaviour of the RowSelection property
+
+* Single
+* Multiple
+* None
+```c#
+...
+invoiceGrid.RowSelection = RowSelection.Multiple;
+invoiceGrid.MultiRowSelectLocation = MultiRowSelectLocation.Right;
+invoiceGrid.ClientEvents[GridClientEvent.SelectedRowsUpdated] = "showSelectedRows";
+...
+```
+### SortOrder
+Defines the sort order
+
+* Asc
+* Desc
+```c#
+...
+new GridColumn("city", "City") {InitialSortOrder = SortOrder.Desc },
+...
+```
+### ToolbarPosition
+Defines the location of the control toolbar
+
+* Top
+* Bottom
+* Hidden
+
+# Grid Column
+The GridColumn model defines properties for each column of the GridModel
+## Constructor
+
+The constructors for the GridColumn object pass in the minimal information required in order to be able to render a grid control.
+
+The first form of the constructor can be invoked with a single argument which is the name of the column.
+```c#
+...
+new GridColumn("customer_id")
+...
+// If more than one table/view is selected and the same column name appears more than once it can be qualified by prefixing with the table/view name
+new GridColumn("customer.customer_id")
+...
+// If a column name contains a space it should be delimited by using the appropriate database delimiter characters
+new GridColumn("[Customer ID]"),
+...
+// Columns can also be combined using the syntax appropriate for the database
+new GridColumn("coalesce(Address,'') || ', ' || coalesce(City,'')"),
+...
+// For MongoDB only you can use the dot notation to navigate the JSON heirarchy 
+new GridColumn("tomatoes.viewer.rating")
+...
+// For the FileSystem data source use the only you can use the FileSystemColumn enum for a pre-defined list of column names 
+new GridColumn(FileSystemColumn.Name.ToString())
+...
+```
+When supplying the column name only the control generate a heading label based on the column name. If you want to specify the column table you can pass it as the second argument to the constructor
+```c#
+...
+new GridColumn("customer_id", "Customer No.")
+...
+new GridColumn("coalesce(Address,'') || ', ' || coalesce(City,'')", "Address"),
+...
+new GridColumn("(UnitPrice*Quantity)", "Price")
+...
+```
+If you want hide the database column name from inspection of the client-side code you can supply a column name alias as a 3rd argument by which you can reference the column in any client-side scripting events
+```c#
+...
+new GridColumn("customer_id", "Customer No.", "CustID")
+...
+new GridColumn("ProductName", "Name", "ProdName")
+...
+```
