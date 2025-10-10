@@ -481,6 +481,167 @@ function highlightDiscontinued(gridControl, row) {
 }
 ...
 ```
+## Events
+Events are a way in which you can interact with the grid control [client-side API](https://github.com/v1/docs/grid-client-side-api) and allows you to react to certain client-side events raised by the control using JavaScript
+
+```c#
+...
+invoiceGrid.ClientEvents[GridClientEvent.SelectedRowsUpdated] = "showSelectedRows";
+...
+```
+```js
+<script>
+    function showSelectedRows(gridControl, args) {
+        alert(`The following values are currently selected => ${args.selectedValues}`)
+    }
+</script>
+```
+Invoked methods are passed a reference to the client-side grid object from which the client-side API can be accessed and a second parameter that has different properties depending on the event.
+
+The following events are available
+
+### Initialised
+This event is fired once after the grid page first loads.
+
+### PageLoaded
+This event is fired every time a grid page is loaded.
+
+### RowSelected
+This event is invoked every time a grid row is selected. The second argument passed to the method has the following properties:
+
+* selectedRow - Reference to the selected <tr/> element
+
+### CellTransform
+This event is invoked for each cell in the grid page just after it has been loaded and gives an opportunity to customise the contents or styling of the cell. The second argument passed to the method has the following properties:
+
+* cell - Reference to the table <td/> element
+* columnName - Name of the column associated with the cell
+```c#
+...
+invoiceGrid.ClientEvents[GridClientEvent.CellTransform] = "highlightQuantity";
+...
+```
+```js
+<script>
+function highlightQuantity(gridControl, args) {
+    switch (args.columnName.toLowerCase()) {
+        case "productname":
+          break;
+        default:
+            var qty = Number(args.cell.dataset.value)
+            if (qty > 100) {
+                args.cell.style='background-color:salmon'
+            }
+            break;
+    }
+}
+</script>
+```
+### RowTransform
+This event is invoked for each row in the grid page just after it has been loaded and gives an opportunity to customise the contents or styling of the row. The second argument passed to the method has the following properties:
+
+* row - Reference to the table <tr/> element
+```c#
+...
+productsGrid.Bind(GridClientEvent.RowTransform, "highlightGridLowStock");
+productsGrid.Bind(GridClientEvent.ViewDialogUpdated, "highlightViewLowStock");
+...
+```
+```js
+<script>
+	function highlightGridLowStock(gridControl, args) {
+		highlightLowStock(gridControl, args.row)
+    }
+
+	function highlightViewLowStock(gridControl, args) {
+		highlightLowStock(args.viewDialog)
+	}
+
+	function highlightLowStock(control, row) {
+		var unitsInStock = parseInt(control.columnValue("UnitsInStock", row));
+		var reorderLevel = parseInt(control.columnValue("ReorderLevel", row));
+
+		if (unitsInStock < reorderLevel) {
+			if (row) {
+				row.style.fontWeight = "bold";
+			}
+			let unitsInStockCell = control.columnCell("UnitsInStock", row);
+			let reorderLevelCell = control.columnCell("ReorderLevel", row);
+
+			unitsInStockCell.style.backgroundColor = "#CD6155"
+			unitsInStockCell.style.color = "#F2D7D5";
+
+			reorderLevelCell.style.backgroundColor = "#CD6155"
+			reorderLevelCell.style.color = "#F2D7D5";
+		}
+	}
+</script>
+```
+### SelectedRowsUpdated
+This event is invoked every time the number of selected rows changes. The second argument passed to the method has the following properties:
+
+* selectedValues - An array of selected primary key values
+```c#
+...
+invoiceGrid.ClientEvents[GridClientEvent.SelectedRowsUpdated] = "showSelectedRows";
+...
+```
+```js
+<script>
+    function showSelectedRows(gridControl, args) {
+        alert(`The following values are currently selected => ${args.selectedValues}`)
+    }
+</script>
+```
+### ValidateUpdate
+This event can be used to apply client-side validation when a user attempt to apply changed made to [editable](https://github.com/v1/docs/gridcolumn-properties#edit-bool) columns. The event is invoked for each grid row that contains modified values and you can use the [formControlValue](#) method to get the current value of an editable column in the form or [columnValue](#) for a non-editable column. Validation is deemed to have failed if the client-side [highlightError](#) method is called or the message property is set to a value. If validation fails then the update is cancelled.
+
+The second parameter passed to the method contains the following properties.
+
+* message - The message displayed to the user if validation fails.
+```c#
+...
+productForm.ClientEvents[GridClientEvent.ValidateUpdate] = "validateReorderLevel";
+...
+```
+```js
+  function validateReOrderLevel(gridControl, args) {
+      if (gridControl.columnValue("discontinued", args.row) && gridControl.formControlValue("ReorderLevel") > 0) {
+          gridControl.highlightError("ReorderLevel");
+          args.message = `Re-order level must be zero for discontinued products`;
+      }
+  }
+```
+### ViewDialogUpdated
+This event is invoked every time the content of the View Dialog is updated and provides an opportunity to customise the content. The second argument passed to the method has the following properties:
+
+* viewDialog - A reference to the view dialog object
+
+### FileDownload
+This event is invoked whenever an exported file is created and provides an opportunity to customise the download file name. The second argument passed to the method has the following properties:
+
+* link - A reference to the HTML anchor tag that controls the download
+
+extension - The extension of the file to be downloaded
+```c#
+...
+gridModel.ClientEvents[GridClientEvent.FileDownload] = "setFileName";
+...
+@functions
+{
+    string CleanTableName(string tableName)
+    {
+        return tableName.Split(".").Last().Replace("[", "").Replace("]", "").Replace(" ", "");
+    }
+}
+...
+```js
+<script>
+function setFileName(sender, args) { 
+    args.link.download = "@(CleanTableName(Model.TableName))." + args.extension
+}
+</script>
+```
 ## Enums
 ### AggregateType
 Defines the type of Aggregate associated with a [GridColumn](https://github.com/v1/docs/properties-1)
