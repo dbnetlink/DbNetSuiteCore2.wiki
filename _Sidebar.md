@@ -8,6 +8,7 @@
       * [Constructor](Grid-Component#Constructor)
       * [Properties](Grid-Component#Properties)
       * [Methods](Grid-Component#Methods)
+      * [Enums](Grid-Component#Enums)
   * [Form Component](Form-Component)
     * [Overview](Form-Component#Overview)
     * [Form Model](Form-Component#Form-Model)
