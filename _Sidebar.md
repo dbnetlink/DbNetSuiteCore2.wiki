@@ -19,4 +19,5 @@
       * [Constructor](Form-Model#Constructor)
       * [Properties](Form-Model#Properties)
       * [Methods](Form-Model#Methods)
+      * [Events](Form-Model#Events)
   * [Select Component](Select)
