@@ -1,3 +1,4 @@
+# Overview 
 The Grid component is a data grid component that makes it easy to render information from different data sources in a table format. It contains high levels of built in-functionality that are managed by a simple configuration in just a few lines of code.
 
 For example, take this nesting of linked grid components
