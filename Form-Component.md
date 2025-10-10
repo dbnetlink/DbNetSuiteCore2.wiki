@@ -181,9 +181,8 @@ Used in conjunction with the FixedFilter property to supply a parameterised filt
 invoiceForm.FixedFilter = "InvoiceDate >= @EarliestDate";
 invoiceForm.FixedFilterParameters = new List<DbParameter>() { new DbParameter("@EarliestDate", DateTime.Today.AddDays(-60))};
 ...
-FixedFilterParameters is only supported for the MSSQL, MySql, PostgreSql and SQLite data source types.
 ```
-
+FixedFilterParameters is only supported for the MSSQL, MySql, PostgreSql and SQLite data source types.
 ### Insert (bool)
 Setting the Insert property to true adds a button to the toolbar that allows a user to add a new record to the table.
 
