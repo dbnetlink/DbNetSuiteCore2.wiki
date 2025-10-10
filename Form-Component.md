@@ -1,6 +1,6 @@
 The Form component generates a collection of HTML form controls that facilitate the updating, inserting and deleting of database records.
 
-For example below are 2 linked forms used to maintain customers and their orders
+For example, below are 2 linked forms used to maintain customers and their orders
 
 
 
