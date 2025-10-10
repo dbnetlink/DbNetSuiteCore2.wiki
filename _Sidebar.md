@@ -8,6 +8,7 @@
       * [Constructor](Grid-Model#Constructor)
       * [Properties](Grid-Model#Properties)
       * [Methods](Grid-Model#Methods)
+      * [Events](Grid-Model#Events)
       * [Enums](Grid-Model#Enums)
     * [Grid Column](Grid-Column)
       * [Constructor](Grid-Column#Constructor)
