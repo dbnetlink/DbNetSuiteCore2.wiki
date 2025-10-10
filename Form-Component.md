@@ -102,7 +102,8 @@ var ordersForm = new FormModel(DataSourceType.MongoDB, "mongodb://localhost:2701
 #### File System
 The FileSystem data source is not supported by the Form control
 
-## Properties### Caption (string)
+## Properties
+### Caption (string)
 Add a caption (title) to form control
 ```csharp
 ...
