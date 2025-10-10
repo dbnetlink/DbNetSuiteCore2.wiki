@@ -330,7 +330,7 @@ categoryChartGrid.Bind(GridClientEvent.PageLoaded, "renderChart");
      }
  </script>
 ```
-### LinkedControl(ComponentModel)
+### LinkedControl (ComponentModel)
 The LinkedControl property allows a child control (grid or form) to be assigned to a parent grid. The parent grid must define a column as a PrimaryKey and the child control must define the column to be matched against as a ForeignKey
 ```c#
 var invoiceLineGrid = new GridModel("Invoice_items");
@@ -444,7 +444,7 @@ filmGrid.NestedGrid = categoryGrid;
 Set this property to true if you want to browse very large datasets (more than 10,000 rows) as this will perform pagination at the database level which will make the grid control much faster and reduce memory consumption on the server.
 ```c#
 ...
-messageLogGrid.OptimizeForLargeDataset = 200;
+messageLogGrid.OptimizeForLargeDataset = true;
 ...
 ```
 ### QueryLimit (Int32)
