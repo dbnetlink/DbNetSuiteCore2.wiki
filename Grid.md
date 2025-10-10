@@ -2,7 +2,7 @@ The Grid component is a data grid component that makes it easy to render informa
 
 For example, take this nesting of linked grid components
 
-<img width="1571" height="911" alt="image" src="https://github.com/user-attachments/assets/c983d128-59cb-4bb3-892a-0569c525876a" />
+<img alt="image" src="https://github.com/user-attachments/assets/c983d128-59cb-4bb3-892a-0569c525876a" />
 
 
 Which was created using the following lines of code
