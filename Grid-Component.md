@@ -8,8 +8,7 @@ For example, take this nesting of linked grid components
 
 Which was created using the following lines of code
 
-```csharp
-@{
+```csharp@{
 	var customerColumns = new List<GridColumn>
 	{
 		new GridColumn("customerid", "CustomerID") {PrimaryKey = true },
@@ -58,8 +57,7 @@ Which was created using the following lines of code
 	customerGridModel.NestedGrid = invoiceGridModel;
 	
 	@(await new DbNetSuiteCore.GridControl(HttpContext).Render(customer[GridModel](https://github.com/v1/docs/constructors)))
-}
-```
+}```
 Creating Grid components requires the configuration of 2 types of object, the GridModel and the [GridColumn](https://github.com/v1/docs/constructors-1)
 
 # Grid Model
