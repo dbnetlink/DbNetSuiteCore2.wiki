@@ -37,13 +37,12 @@ var ordersGrid = new GridModel(DataSourceType.MySql, "Northwind", "GetOrdersBefo
 #### Excel and JSON
 For for file or url data sources (Excel or JSON) the constructor always has the following 2 arguments:
 
-dataSourceType (DataSourceType enum) - The type of file (Excel or JSON)
-
-filePath (string) - The file name or url of the data source
+* dataSourceType (DataSourceType enum) - The type of file (Excel or JSON)
+* filePath (string) - The file name or url of the data source
 
 For Excel there is an optional 3rd parameters where the name of the worksheet can be supplied
 
-sheetName (string) - The name of the specific worksheet where the workbook contains multiple sheets and you want to select a specific one by name
+* sheetName (string) - The name of the specific worksheet where the workbook contains multiple sheets and you want to select a specific one by name
 
 See below for examples of file/url constructors are below
 ```c#
