@@ -496,5 +496,57 @@ The ViewDialog model has the following properties:
 * MaxHeight - The maximum height of the dialog in pixels. If the height is exceeded then scrollbars will be added
 * MaxWidth- The maximum width of the dialog in pixels. If the width is exceeded then scrollbars will be added
 
+## Methods
+### Bind (GridClientEvent [eventType](https://github.com/v1/docs/gridmodel-enums#GridClientEvent), string methodName)
+The Bind method allows a client-side event to be linked to a JavaScript method using the name of that method
 
+```c#
+...
+productsGrid.Bind(GridClientEvent.RowTransform, "highlightGridLowStock");
+productsGrid.Bind(GridClientEvent.ViewDialogUpdated, "highlightViewLowStock");
+...
+```
 
+```js
+...
+function highlightGridLowStock(gridControl, args) {
+    highlightLowStock(gridControl, args.row);
+    highlightDiscontinued(gridControl, args.row);
+}
+
+function highlightViewLowStock(gridControl, args) {
+    highlightLowStock(args.viewDialog)
+}
+
+function highlightLowStock(control, row) {
+	var unitsInStock = parseInt(control.columnValue("UnitsInStock", row));
+	var reorderLevel = parseInt(control.columnValue("ReorderLevel", row));
+
+	if (unitsInStock < reorderLevel) {
+		if (row) {
+			row.style.fontWeight = "bold";
+		}
+		let unitsInStockCell = control.columnCell("UnitsInStock", row);
+		let reorderLevelCell = control.columnCell("ReorderLevel", row);
+
+		unitsInStockCell.style.backgroundColor = "#CD6155"
+		unitsInStockCell.style.color = "#F2D7D5";
+
+		reorderLevelCell.style.backgroundColor = "#CD6155"
+		reorderLevelCell.style.color = "#F2D7D5";
+	}
+}
+
+function highlightDiscontinued(gridControl, row) {
+
+	if (gridControl.columnValue("Discontinued", row) == "Active") {
+		return
+	}
+
+	console.log(gridControl.columnValue("Discontinued", row))
+
+	row.style.backgroundColor = "whitesmoke";
+	row.style.color = "gainsboro";
+}
+...
+```
