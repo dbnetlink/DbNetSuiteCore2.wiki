@@ -20,4 +20,5 @@
       * [Properties](Form-Model#Properties)
       * [Methods](Form-Model#Methods)
       * [Events](Form-Model#Events)
+      * [Events](Form-Model#Enums)
   * [Select Component](Select)
