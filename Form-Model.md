@@ -319,3 +319,82 @@ The second parameter passed to the method contains the following properties.
 
 * configuration - The configuration object passed to the editor
 * columnName - The name of the column for which the HTML editor is bing configured
+
+## Enums
+### DataSourceType
+Defines the type of data source used for the control
+
+* SQLite
+* MSSQL
+* MySql
+* PostgreSql
+* Oracle
+* MongoDB
+```c#
+...
+var employeeForm = new FormModel(DataSourceType.SQLite, "Chinook", "Employees");
+...
+var ordersForm = new FormModel(DataSourceType.PostgreSql, "Sakila", "salesorder");
+...
+var billForm = new FormModel(DataSourceType.MSSQL, "AdventureWorks", "Person.BillOfMaterials");
+...
+```
+### FormClientEvent
+Defines the type of client-side event when linking client-side methods to form events.
+
+* Initialised
+* RecordLoaded
+* ValidateUpdate
+* ValidateDelete
+* ConfigureHtmlEditor
+```c#
+...
+productForm.ClientEvents[FormClientEvent.ValidateUpdate] = "validateReOrderLevel";
+...
+companiesForm.ClientEvents[FormClientEvent.ConfigureHtmlEditor] = "addLicenseKey";
+...
+```
+### FormControlType
+Controls the type of form control rendered when assigned to the [ControlType](https://github.com/v1/docs/formcolumn-properties#controltype) property
+
+* Auto
+* Text
+* CheckBox
+* TextArea
+* Password
+* Color
+* Date
+* Email
+* Hidden
+* Number
+* Time
+* TimeWithSeconds
+* Url
+* DateTime
+* SelectMultiple
+
+### HtmlEditor
+Specifies the type of HTML editor to use in the HtmlEditor property
+
+* [TinyMCE](https://www.tiny.cloud/docs/tinymce/latest/)
+* [Froala](https://froala.com/)
+* [CKEditor](https://ckeditor.com/docs/ckeditor5/latest/index.html)
+
+### ReadOnlyMode
+Specifies values for the FormColumn [ReadOnly](#) property
+
+* InsertAndUpdate
+* InsertOnly
+* UpdateOnly
+
+### TextTransform
+Used with the [TextTransform]() column property to fix the casing of entered text.
+
+* Uppercase
+* Lowercase
+
+### ToolbarPosition
+Defines the location of the toolbar
+
+* Top
+* Bottom
