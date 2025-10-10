@@ -246,3 +246,76 @@ function validateDelete(formControl, args) {
 }
 ...
 ```
+## Events
+Events are a way in which you can interact with the form control [client-side API](https://github.com/v1/docs/form-client-side-api) and allows you to react to certain client-side events raised by the control using JavaScript
+
+```c#
+...
+productForm.ClientEvents[FormClientEvent.ValidateUpdate] = "validateReOrderLevel";
+productForm.ClientEvents[FormClientEvent.ValidateDelete] = "validateDelete";
+...
+```
+```js
+<script>
+ function validateReOrderLevel(formControl, args) {
+     if (formControl.formControlValue("discontinued") && formControl.formControlValue("ReorderLevel") > 0) {
+         formControl.highlightError("discontinued");
+         formControl.highlightError("ReorderLevel");
+         args.message = `Re-order level must be zero for discontinued products`;
+     }
+ }
+
+ function validateDelete(formControl, args) {
+     if (formControl.formControlDbValue("discontinued") == false) {
+         formControl.highlightError("discontinued");
+         args.message = `Only discontinued products can be deleted`;
+     }
+ }
+</script>
+
+```
+Invoked methods are passed a reference to the client-side grid object from which the client-side API can be accessed and a second parameter that has different properties depending on the event.
+
+The following events are available
+
+### Initialised
+This event is fired once after the form control first loads.
+
+### RecordLoaded
+This event is fired every time a record is loaded.
+
+### ValidateUpdate
+This event is invoked before a record is updated or added and allows for some custom client-side validation. You can use the [formControlValue](#) method to get the current value of the column in the form. Validation is deemed to have failed if the client-side [highlightError](#) method is called or the message property is set to a value. If validation fails then the update is cancelled.
+
+The second parameter passed to the method contains the following properties.
+
+* mode - The mode of the edit. Will be either Update or Insert
+* message - The message displayed to the user if validation fails.
+```c#
+...
+productForm.ClientEvents[FormClientEvent.ValidateUpdate] = "validateReorderLevel";
+...
+```
+```js
+function validateReorderLevel(formControl, args) {
+    if (formControl.formControlValue("discontinued") && formControl.formControlValue("ReorderLevel") > 0) {
+        formControl.highlightError("discontinued");
+        formControl.highlightError("ReorderLevel");
+        args.message = `Re-order level must be zero for discontinued products`;
+    }
+}
+```
+### ValidateDelete
+This event is invoked before a record is deleted and allows for some custom client-side validation. Validation is deemed to have failed if the client-side highlightError method is called or the message property is set to a value. If validation fails then the delete is cancelled.
+
+The second parameter passed to the method contains the following property.
+
+* message - The message displayed to the user if validation fails.
+
+### ConfigureHtmlEditor
+If you are using one of the supportred WYSIWYG Html editors then this event can be used to supply additional configuration values such as the license key.
+
+The second parameter passed to the method contains the following properties.
+
+* configuration - The configuration object passed to the editor
+* columnName - The name of the column for which the HTML editor is bing configured
