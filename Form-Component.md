@@ -2,6 +2,7 @@ The Form component generates a collection of HTML form controls that facilitate 
 
 For example, below are 2 linked forms used to maintain customers and their orders
 
+<img alt="image" src="https://github.com/user-attachments/assets/0ed8fb34-17cb-470e-b678-171631ca8e64" />
 
 
 This example was created with the following code
