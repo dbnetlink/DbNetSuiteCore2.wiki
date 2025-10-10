@@ -10,4 +10,6 @@
   * [Form Component](Form-Component)
     * [Overview](Form-Component#Overview)
     * [Form Model](Form-Component#Form-Model)
+      * [Constructor](Form-Component#Constructor)
+      * [Properties](Form-Component#Properties)
   * [Select Component](Select)
