@@ -76,13 +76,11 @@ var gridModel = new GridModel(DataSourceType.JSON, System.Text.Json.JsonSerializ
 #### MongoDB
 The constructor for MongoDB is similar to that for relational databases except that the database name must be suppled as an additional property
 
-dataSourceType (DataSourceType enum) - MongoDB
+* dataSourceType (DataSourceType enum) - MongoDB
+* connectionAlias (string) - The connection to the MongoDB server (either as a connection alias or the full url)
+* tableName (string) - The name of the MongoDB database collection
 
-connectionAlias (string) - The connection to the MongoDB server (either as a connection alias or the full url)
-
-tableName (string) - The name of the MongoDB database collection
-
-In addition the name of the MongoDB database must be supplied in the additional DatabaseName property.
+In addition the name of the MongoDB database must be supplied in the additional [DatabaseName](#DatabaseName) property.
 
 ```c#
 ...
