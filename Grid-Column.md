@@ -111,10 +111,10 @@ For string columns any filter search tokens are applied as having wildcard chara
 
 For numeric or date columns are matched will column values that are equal to the token unless preceed by one of the following operators
 
-* >= (Greater than or equal to)
+* \>= (Greater than or equal to)
 * <= (Less than or equal to)
 * < (Less than)
-* > (Greater than)
+* \> (Greater than)
 * != or <> (Not equal to)
 
 For Filter columns set to FilterType.Distinct a filter will created as drop-down selection populated with distinct values from the column data.
