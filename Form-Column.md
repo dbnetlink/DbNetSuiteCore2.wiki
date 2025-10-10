@@ -46,10 +46,6 @@ new FormColumn("Description"){ColSpan = 4 },
 Dictates the type form form control rendered for the column. By default the value is set to Auto which means the form control will make a best guess at what type of control to render based on information such as data type or of lookup options have been assigned. This can be overidden in most cases by assigning one of the control type below specifically.
 
 
-| First Header | Second Header |
-| ------------- | ------------- |
-| Content Cell | Content Cell |
-| Content Cell | Content Cell |
 | Control Type | Description |
 | --- | --- |
 | Auto | Default control type. Determined by other properties such as data type.|
