@@ -4,10 +4,10 @@
 
 **DbNetSuiteCore** is ideal for prototyping and smaller department applications where speed of delivery is the key. No npm, no JS frameworks, no separate api's. While **DbNetSuiteCore** is configured with a server-side models it also has a simple client-api that allows ot interface with client-side code. For example to integrate data with 3rd party components such as charting
 
-For example, the UI below 
+#### For example, the UI below 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/3f51b72b-ac4b-44ce-9a39-d1a8168a3951" />
 
-was created with the follwing code
+#### was created with the following code
 
 ```razor
 @{
