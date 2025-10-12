@@ -4,4 +4,4 @@ DbNetSuiteCore is a set of configurable components that have been created to mak
 
 The goal is to provide feature rich, performant components that will save time in the development of certain web applications
 
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/3f51b72b-ac4b-44ce-9a39-d1a8168a3951" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/3f51b72b-ac4b-44ce-9a39-d1a8168a3951" />
