@@ -9,7 +9,7 @@
 
 ```razor
 @{
-    var orderDetailsGrid = new GridModel(DataSourceType.SQLite, "Northwind(sqlite)", "[Order Details]");
+    var orderDetailsGrid = new GridModel(DataSourceType.SQLite, "Northwind", "[Order Details]");
     orderDetailsGrid.Columns = new List<GridColumn>
     {
         new GridColumn("OrderId", "Invoice Line ID") {ForeignKey = true },
@@ -24,7 +24,7 @@
     orderDetailsGrid.Caption = "Order Details";
     orderDetailsGrid.PageSize = 5;
 
-    var orderDetailsForm = new FormModel(DataSourceType.SQLite, "Northwind(sqlite)", "[Order Details]");
+    var orderDetailsForm = new FormModel(DataSourceType.SQLite, "Northwind", "[Order Details]");
     orderDetailsForm.Columns = new List<FormColumn>
     {
         new FormColumn("OrderId", "Invoice Line ID") {ForeignKey = true },
@@ -39,7 +39,7 @@
 
     orderDetailsGrid.LinkedControl = orderDetailsForm;
 
-    var orderGrid = new GridModel(DataSourceType.SQLite, "Northwind(sqlite)", "Orders");
+    var orderGrid = new GridModel(DataSourceType.SQLite, "Northwind", "Orders");
     orderGrid.Columns = new List<GridColumn>
     {
         new GridColumn("OrderId", "Order ID") {PrimaryKey = true },
@@ -54,7 +54,7 @@
     orderGrid.Caption = "Orders";
     orderGrid.PageSize = 5;
 
-    var orderForm = new FormModel(DataSourceType.SQLite, "Northwind(sqlite)", "Orders");
+    var orderForm = new FormModel(DataSourceType.SQLite, "Northwind", "Orders");
     orderForm.Columns = new List<FormColumn>
     {
         new FormColumn("OrderId", "Order ID") {PrimaryKey = true },
@@ -69,7 +69,7 @@
     orderGrid.LinkedControl = orderForm;
     orderForm.LayoutColumns = 3;
 
-    var customerSelect = new SelectModel(DataSourceType.SQLite, "Northwind(sqlite)", "customers") { Caption = "Customers", EmptyOption = "Please select a customer", Searchable = true };
+    var customerSelect = new SelectModel(DataSourceType.SQLite, "Northwind", "customers") { Caption = "Customers", EmptyOption = "Please select a customer", Searchable = true };
 
     customerSelect.Columns = new List<SelectColumn>
     {
