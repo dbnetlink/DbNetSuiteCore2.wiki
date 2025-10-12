@@ -6,7 +6,6 @@
 
 #### For example, the UI below 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/3f51b72b-ac4b-44ce-9a39-d1a8168a3951" />
-
 #### was created with the following code
 
 ```razor
