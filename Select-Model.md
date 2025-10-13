@@ -98,3 +98,254 @@ var pagesSelect = new SelectModel(DataSourceType.FileSystem, "../Pages");
 var imagesSelect = new SelectModel(DataSourceType.FileSystem, "C:\\Users\\username\\documents\\images") ;
 ...
 ```
+## Properties
+### Cache (bool)
+If set to true it will cache the data source in memory to improve performance. Only applies to the JSON data source type
+```cs
+...
+ordersSelect.Cache = true;
+...
+```
+### Caption (string)
+Add a caption (title) to the select control
+```cs
+...
+countrySelect.Caption = "Country";
+...
+```
+
+### ClientEvents (Dictionary<SelectClientEvent, string>)
+Assigns the name of client-side method invoked in response to the type of event specified. Details of the different types of event can be found here
+```razor
+...
+invoiceSelect.ClientEvents[SelectClientEvent.OptionSelected] = "highlightQuantity";
+...
+<img id="flowerImage" />
+```
+```js
+<script>
+    function showImage(selectControl, args) {
+        var selectedOption = args.selectedOptions[0]
+        document.querySelector("#flowerImage").src = selectedOption.dataset.path
+    }
+</script>
+```
+Client-side events are covered more fully in the Events and Client-side API sections
+
+### Columns (IEnumerable<SelectColumn>)
+The Columns property allows you to define the list columns to be selected from the table(s)/view(s). Each column is defined using the SelectColumn object which allows additional properties to be associated with the column.
+```cs
+...
+var productsSelect = new SelectModel(DataSourceType.SQLite, "Northwind", "Products");
+productsSelect.Columns = new List<SelectColumn>() {
+	new SelectColumn("ProductID"),
+	new SelectColumn("ProductName")
+};
+...
+```
+The first column in the Columns list is always the value property of the select option. If only one column is defined then this column is also used for the text value. If a second column is defined then the value of this column is used for the text value. Any subsequent columns defined will have their values assigned as data attributes on the option element.
+
+In the example below the column values are presented in a table in the page when an option is selected using the client-side showEmployee method which takes the data attribute values and updates the table cells with them
+```razor
+var employeeSelect = new SelectModel(DataSourceType.SQLite, "Northwind(sqlite)", "Employees") { Caption = "Employees", Searchable = true, Layout = LayoutType.Row };
+employeeSelect.Columns = new List<SelectColumn>()
+{
+    new SelectColumn("EmployeeID"),
+    new SelectColumn("coalesce(LastName,'') || ', ' || coalesce(FirstName,'') as full_name"),
+    new SelectColumn("LastName"),
+    new SelectColumn("FirstName"),
+    new SelectColumn("Title"),
+    new SelectColumn("TitleOfCourtesy"),
+    new SelectColumn("BirthDate"),
+    new SelectColumn("HireDate"),
+    new SelectColumn("Address"),
+    new SelectColumn("City"),
+    new SelectColumn("Region"),
+    new SelectColumn("PostalCode"),
+    new SelectColumn("Country"),
+    new SelectColumn("HomePhone"),
+    new SelectColumn("Extension"),
+    new SelectColumn("Photo"),
+    new SelectColumn("Notes"),
+    new SelectColumn("ReportsTo") {Lookup = new Lookup("employees","EmployeeID","LastName || ',' || FirstName")}
+}; 
+
+employeeSelect.ClientEvents[SelectClientEvent.OptionSelected] = "showEmployee";
+
+@(await new DbNetSuiteCore.SelectControl(HttpContext).Render(employeeSelect))
+<hr />
+<table>
+    @foreach (var column in employeeSelect.Columns.Skip(2).ToList())
+    {
+        <tr>
+            <td style="font-weight:bold">@column.Expression</td>
+            <td id="@column.Expression.ToLower()"></td>
+        </tr>
+    }
+</table>
+```
+```js
+<script>
+function showEmployee(selectControl, args) {
+    let selectedOption = args.selectedOptions[0]
+
+    for (var name in selectedOption.dataset) {
+        var el = document.querySelector(`#${name}`)
+        if (!el) {
+            continue
+        }
+        if (name == 'photo') {
+            el.innerHTML = `<img src="data:image/jpg;base64,${selectedOption.dataset[name]}" style="max-height:100px"/>`
+        }
+        else {
+            el.innerText = selectedOption.dataset[name]
+        }
+    }
+}
+</script>
+```
+
+### DatabaseName (string)
+Specifies the name of the MongoDB database. MongoDB only.
+```cs
+var moviesSelect = new SelectModel(DataSourceType.MongoDB, "MongoDb(remote)", "movies") { DatabaseName = "sample_mflix" };
+```
+### Distinct (bool)
+If set to true the options return from the data source will only contain distinct (de-duplicated) values
+```cs
+var countrySelect = new SelectModel(DataSourceType.SQLite, "DbNetSuiteCore(sqlite)", "cities") { Caption = "Country", Distinct = true };
+```
+### EmptyOption (string)
+If you want to avoid having an initial value automatically selected you can use the EmptyOption property to specify the text of the first option which will have an empty value. Typically this would be an invitation for the user to select a value.
+```cs
+var customerSelect = new SelectModel(DataSourceType.SQLite, "Northwind(sqlite)", "customers") { EmptyOption = "Please select a customer", Caption = "Customers" };
+```
+### FixedFilter (string)
+Defines a filter that restricts the rows returned to the grid. All searching and filtering done in grid is in the context of this filter. For RDBMS data sources the property can used in conjunction with the FixedFilterParameters property which makes it easier to use non-string data types such as dates in the filter
+```cs
+ var excelFileSelect = new SelectModel(DataSourceType.FileSystem, "/data/excel") { FixedFilter = "(IsDirectory = 1 or Extension in ('xlsx','xls','csv'))" };
+```
+For MongoDB the filter must be expressed in the form of JSON that can be deserialized into a BsonDocument
+```cs
+...
+customersSelect.FixedFilter = "{\"Country\": {\"$eq\": \"USA\"}}"; // Country = 'USA'
+...
+customersSelect.FixedFilter = "{\"CompanyName\": {\"$regex\": \"^b\", \"$options\": \"i\"}}"; // Company name starts with 'b'
+...
+```
+### FixedFilterParameters (List<DbParameter>)
+Used in conjunction with the FixedFilter property to supply a parameterised filter which makes it easier to define filter values such as dates
+```cs
+...
+invoiceSelect.FixedFilter = "InvoiceDate >= @EarliestDate";
+invoiceSelect.FixedFilterParameters = new List<DbParameter>() { new DbParameter("@EarliestDate", DateTime.Today.AddDays(-60))};
+...
+```
+**FixedFilterParameters** is only supported for the MSSQL, MySql, PostgreSql, Oracle and SQLite data source types.
+
+### Layout (LayoutType)
+Controls the layout of the select, search and caption elements of the control. The value can be either Column (default) or Row.
+```
+...
+Layout = LayoutType.Row
+...
+```.cs
+#### Column layout
+<img alt="image" src="https://github.com/user-attachments/assets/13f5f6d7-20bd-46b2-860b-624c69ebbcad" />
+#### Row Layout
+<img alt="image" src="https://github.com/user-attachments/assets/c89624e8-9793-47b2-85d3-e2be4737dcf1" />
+
+### LinkedControl(ComponentModel)
+The LinkedControl property allows a child control (either a grid or another select) to be assigned to a parent select. The parent select will use the selected option Value as the PrimaryKey and the child control must define a column as a ForeignKey against which it will be matched.
+```razor
+@{
+    var citySelect = new SelectModel("cities") { Caption = "City", Searchable = true };
+    citySelect.Columns = new List<SelectColumn>
+    {
+        new SelectColumn("id") {PrimaryKey = true },
+        new SelectColumn("name"),
+        new SelectColumn("state_id") { ForeignKey = true }
+    };
+
+    var stateSelect = new SelectModel("cities") { Caption = "State", Distinct = true };
+    stateSelect.Columns = new List<SelectColumn>
+    {
+        new SelectColumn("state_id") {PrimaryKey = true },
+        new SelectColumn("state_name"),
+        new SelectColumn("country_id") { ForeignKey = true}
+    };
+    stateSelect.LinkedControl = citySelect;
+
+    var countrySelect = new SelectModel(DataSourceType.SQLite, "DbNetSuiteCore(sqlite)", "cities") { Caption = "Country", Distinct = true };
+    countrySelect.Columns = new List<SelectColumn>
+    {
+        new SelectColumn("country_id") {PrimaryKey = true },
+        new SelectColumn("country_name")
+    };
+    countrySelect.LinkedControl = stateSelect;
+}
+@(await new DbNetSuiteCore.SelectControl(HttpContext).Render(countrySelect))
+@(await new DbNetSuiteCore.SelectControl(HttpContext).Render(stateSelect))
+@(await new DbNetSuiteCore.SelectControl(HttpContext).Render(citySelect))
+```
+
+Note that the constructor for the child control models only require the table/view name as an argument as the DataSourceType and ConnectionAlias properties are inherited from the parent model.
+
+It is possible to assign more than one child control to a parent select
+```cs
+var productsGrid = new GridModel(DataSourceType.SQLite, "Northwind(sqlite)", "Products");
+productsGrid.Columns = new List<GridColumn>() {
+	new GridColumn("ProductID") { PrimaryKey = true },
+	new GridColumn("ProductName"),
+	new GridColumn("SupplierID","Supplier") { Lookup = new Lookup("Suppliers", "SupplierId", "CompanyName"), Filter = FilterType.Default },
+	new GridColumn("CategoryID","Category") { ForeignKey = true,  Lookup = new Lookup("Categories", "CategoryID", "CategoryName"), Filter = FilterType.Default },
+	new GridColumn("QuantityPerUnit", "Qty."),
+	new GridColumn("UnitPrice","Price") { Format = "c"},
+	new GridColumn("UnitsInStock", "Stock"),
+	new GridColumn("UnitsOnOrder","On Order"),
+	new GridColumn("ReorderLevel"),
+	new GridColumn("Discontinued") { DataType = typeof(Boolean), Filter = FilterType.Default, LookupEnum = typeof(DiscontinuedEnum)}
+};
+
+var productSelect = new SelectModel(DataSourceType.SQLite, "Northwind(sqlite)", "Categories") { Caption = "Category"};
+productSelect.Columns = new List<SelectColumn>()
+{
+    new SelectColumn("CategoryID"),
+    new SelectColumn("CategoryName")
+};
+productSelect.LinkedControl = productsGrid;
+
+@(await new DbNetSuiteCore.SelectControl(HttpContext).Render(productSelect))
+@(await new DbNetSuiteCore.GridControl(HttpContext).Render(productsGrid))
+```
+### QueryLimit (Int32)
+Limits the number of options returned by the select control.
+```cs
+...
+moviesSelect.QueryLimit = 200;
+...
+```
+### RowSelection (RowSelection)
+Defines the behaviour of row selection. There are 3 options.
+
+* Single - Only single option can be selected an at any one time (default)
+* Multiple - Multiple options can be selected. Only valid if the number of visible options is more than 1 which is defined by the Size property
+* None - Initial option selection is disabled
+```cs
+...
+invoiceSelect.RowSelection = RowSelection.Multiple;
+invoiceSelect.Size = 10;
+...
+```
+### Searchable (bool)
+If set to true the component will render a search box that allows the list of options to be searched
+```cs
+var productSelect = new SelectModel(DataSourceType.SQLite, "Northwind(sqlite)", "Products join Categories on Products.CategoryID = Categories.CategoryID") { Searchable = true, Size = 10};
+```
+### Size (Int32)
+Defines the number of visible options
+```cs
+...
+customerSelect.Size = 10;
+...
+```
