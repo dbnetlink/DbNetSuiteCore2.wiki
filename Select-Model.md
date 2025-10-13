@@ -371,3 +371,24 @@ function setCityCaption(selectControl, args) {
 }
 ...
 ```
+
+## Enums
+### LayoutType
+Controls the layout of the select, [search](#Searchable) and [caption](#caption) elements
+
+* Column
+* Row
+
+### SelectClientEvent
+Defines the type of client-side event when linking client-side methods to select events.
+
+* Initialised
+* OptionsLoaded
+* OptionSelected
+
+### RowSelection
+Controls the behaviour of the [RowSelection](#RowSelection) property
+
+* Single
+* Multiple
+* None
