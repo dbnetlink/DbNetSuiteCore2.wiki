@@ -14,7 +14,7 @@ Welcome to **DbNetSuiteCore** a data driven web reporting component for **.Net**
 * JSON
 * File System
 
-At it's simplest **DbNetSuiteCore** can be added to any Razor page or view with just a few lines of code.
+At it's simplest **DbNetSuiteCore** can be added to any Razor page, MVC view or Blazor Server page with just a few lines of code.
 
 ```razor
 @page
