@@ -350,3 +350,24 @@ Defines the number of visible options
 customerSelect.Size = 10;
 ...
 ```
+## Methods
+
+### Bind (SelectClientEvent [eventType](https://github.com/v1/docs/select-enums#selectclientevent), string methodName)
+The Bind method allows a client-side event to be linked to a JavaScript method using the name of that method
+```cs
+...
+stateSelect.Bind(SelectClientEvent.OptionsLoaded,"setStateCaption");
+stateSelect.Bind(SelectClientEvent.OptionsLoaded,"setCityCaption");
+...
+```
+```js
+...
+function setStateCaption(selectControl, args) { 
+    selectControl.setCaption(`State (${selectControl.parentControl.select.selectedOptions[0].text})`);
+}
+
+function setCityCaption(selectControl, args) {
+    selectControl.setCaption(`City (${selectControl.parentControl.select.selectedOptions[0].text})`);
+}
+...
+```
