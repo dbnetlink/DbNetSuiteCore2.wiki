@@ -1,4 +1,4 @@
-The Select component is a data selction component that makes it easy to select an item of information from different data sources in a list format. The component is based on the HTML <select> element and can be configured to be searchable, to group data and link together.
+The Select component is a data selection component that makes it easy to select an item of information from different data sources in a list format. The component is based on the HTML <select> element and can be configured to be searchable, to group data and link together.
 
 For example, take this nesting of linked select components
 
