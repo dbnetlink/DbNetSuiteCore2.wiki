@@ -2,6 +2,7 @@
 * [Installation Guide](Installation)
 * [Usage](Usage)
   * [Razor Pages](Usage#razor-pages)
+  * [MVC Views](Usage#mvc-views)
   * [Blazor Server](Usage#blazor-server)
 * [Components](Components)
   * [Grid Component](Grid-Component)
