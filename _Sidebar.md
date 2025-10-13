@@ -1,7 +1,7 @@
 * [Overview](Overview)
 * [Installation Guide](Installation)
 * [Usage](Usage)
-  * [Razor Pages](Usage#layout)
+  * [Razor Pages](Usage#razor-pages)
   * [Blazor Server](Usage#blazor-server)
 * [Components](Components)
   * [Grid Component](Grid-Component)
