@@ -2,7 +2,7 @@
 * [Installation Guide](Installation)
 * [Usage](Usage)
 * [Components](Components)
-  * [Grid Component](Grid)
+  * [Grid Component](Grid-Component)
     * [Overview](Grid-Component#Overview)
     * [Grid Model](Grid-Model)
       * [Constructor](Grid-Model#Constructor)
