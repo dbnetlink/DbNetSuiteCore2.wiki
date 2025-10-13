@@ -54,6 +54,6 @@ employeeGrid.ViewDialog = new ViewDialog() { MaxWidth = 300, MaxHeight = 400, La
 ```
 The **ViewDialog** model has the following properties:
 
-* LayoutColumns - The number of columns over which the view dialog will distribute the grid columns
-* MaxHeight - The maximum height of the dialog in pixels. If the height is exceeded then scrollbars will be added
-* MaxWidth- The maximum width of the dialog in pixels. If the width is exceeded then scrollbars will be added
+* **LayoutColumns** - The number of columns over which the view dialog will distribute the grid columns
+* **MaxHeight** - The maximum height of the dialog in pixels. If the height is exceeded then scrollbars will be added
+* **MaxWidth**- The maximum width of the dialog in pixels. If the width is exceeded then scrollbars will be added
