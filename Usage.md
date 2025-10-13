@@ -85,7 +85,7 @@ customerGrid.Bind(ClientEvent.ViewDialogUpdated, "highlightViewLowStock");
 ```
 Here we are are using the GridColumn class to specify which columns we want to display from the data source table and specifying some additional formatting information for that column. These will be covered in more detail in the API reference
 
-## Layout
+## Razor Pages
 
 Because DbNetSuiteCore are designed to work with Razor it is easy to integrate the components with your own HTML layouts. The point at which you Render method the component dictates where in the flow of HTML it will appear.
 
