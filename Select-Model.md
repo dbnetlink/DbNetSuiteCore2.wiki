@@ -245,11 +245,11 @@ invoiceSelect.FixedFilterParameters = new List<DbParameter>() { new DbParameter(
 
 ### Layout (LayoutType)
 Controls the layout of the select, search and caption elements of the control. The value can be either Column (default) or Row.
-```
+```cs
 ...
 Layout = LayoutType.Row
 ...
-```.cs
+```
 #### Column layout
 <img alt="image" src="https://github.com/user-attachments/assets/13f5f6d7-20bd-46b2-860b-624c69ebbcad" />
 #### Row Layout
