@@ -85,9 +85,9 @@ customerGrid.Bind(ClientEvent.ViewDialogUpdated, "highlightViewLowStock");
 ```
 Here we are are using the GridColumn class to specify which columns we want to display from the data source table and specifying some additional formatting information for that column. These will be covered in more detail in the API reference
 
-## Razor Pages
+**DbNetSuiteCore** will work with Razor pages, MVC views and Blazor server pages and it is easy to integrate the components with your own HTML layouts. The point at which you executethe **Render** method the component dictates where in the flow of HTML it will appear.
 
-Because DbNetSuiteCore are designed to work with Razor it is easy to integrate the components with your own HTML layouts. The point at which you Render method the component dictates where in the flow of HTML it will appear.
+## Razor Pages
 
 For example the code below will render 3 linked grid controls inside a Bootstrap tabbed interface.
 ```razor
@@ -162,6 +162,17 @@ function setOrderDetailsTabLabel(grid, args) {
 }
 
 ```
+
+## MVC Views
+
+DbNetSuiteCore will work with MVC in exactly the same way as Razor pages with the only difference being that you use the implict HttpContext reference you pass to the Render method is called **Context** instead of **HttpContext** e.g.
+```razor
+...
+  @(await new DbNetSuiteCore.GridControl(Context).Render(customerGrid))
+...
+```
+
+
 
 ## Blazor Server
 DbNetSuiteCore can be used with Blazor Server by simply using the Blazor namespace when rendering the client-side script, styles and models. For example include the Client-side script and styles in **App.razor** as follows
