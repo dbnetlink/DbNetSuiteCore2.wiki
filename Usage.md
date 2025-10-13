@@ -162,3 +162,62 @@ function setOrderDetailsTabLabel(grid, args) {
 }
 
 ```
+
+## Blazor Server
+DbNetSuiteCore can be used with Blazor Server by simply using the Blazor namespace when rendering the client-side script, styles and models. For example include the Client-side script and styles in **App.razor** as follows
+
+```razor
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    @DbNetSuiteCore.Blazor.Resources.StyleSheet()
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="DbNetSuiteCore.Blazor.styles.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <HeadOutlet />
+</head>
+
+<body>
+    <Routes />
+    <script src="_framework/blazor.web.js"></script>
+    @DbNetSuiteCore.Blazor.Resources.ClientScript()    
+</body>
+
+</html>
+```
+Then in your Blazor server page 
+```razor
+@page "/Customers"
+@attribute [StreamRendering]
+@using DbNetSuiteCore.Models
+@using DbNetSuiteCore.Constants
+@using DbNetSuiteCore.Enums
+@inject IHttpContextAccessor httpContextAccessor
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Customers</PageTitle>
+
+@{
+    var customerGridModel = new GridModel(DataSourceType.SQLite, "Chinook(sqlite)", "Customers");
+    customerGridModel.Columns = new List<GridColumn>
+    {
+        new GridColumn("customerid", "CustomerID") {PrimaryKey = true },
+        new GridColumn("firstname", "Forename"),
+        new GridColumn("lastname", "Surname"),
+        new GridColumn("email", "Email Address") {Format = FormatType.Email },
+        new GridColumn("address", "Address"),
+        new GridColumn("city", "City") { InitialSortOrder = SortOrder.Desc},
+        new GridColumn("postalcode", "Post Code"),
+    }; ;
+
+    customerGridModel.PageSize = 5;
+}
+
+@(new DbNetSuiteCore.Blazor.Control(httpContextAccessor.HttpContext).Render(customerGridModel).Result)
+```
+Note that the HttpContext that is passed to the Control method must be explicitly injected into the page
