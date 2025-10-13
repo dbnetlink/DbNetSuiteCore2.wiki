@@ -84,3 +84,81 @@ customerGrid.Bind(ClientEvent.ViewDialogUpdated, "highlightViewLowStock");
 @(await new DbNetSuiteCore.Control(HttpContext).Render(customerGrid))
 ```
 Here we are are using the GridColumn class to specify which columns we want to display from the data source table and specifying some additional formatting information for that column. These will be covered in more detail in the API reference
+
+## Layout
+
+Because DbNetSuiteCore are designed to work with Razor it is easy to integrate the components with your own HTML layouts. The point at which you Render method the component dictates where in the flow of HTML it will appear.
+
+For example the code below will render 3 linked grid controls inside a Bootstrap tabbed interface.
+```razor
+@{ 
+var invoiceLineGrid = new GridModel(DataSourceType.SQLite, "Chinook", "Invoice_items");
+invoiceLineGrid.Columns = new List<GridColumn>
+{
+    new GridColumn("invoicelineid", "Invoice Line ID"),
+    new GridColumn("invoiceid", "Invoice ID") {ForeignKey = true, DataOnly = true },
+    new GridColumn("trackid", "Track ID") {Lookup = new Lookup("tracks","trackid","name")},
+    ...
+};
+
+var invoiceGrid = new GridModel(DataSourceType.SQLite, "Chinook", "Invoices");
+invoiceGrid.Columns = new List<GridColumn>
+{
+    new GridColumn("invoiceid", "Invoice ID") {PrimaryKey = true },
+    new GridColumn("customerid", "Customer ID") {ForeignKey = true, DataOnly = true },
+    ...
+};
+invoiceGrid.AddLinkedGrid(invoiceLineGrid);
+invoiceGrid.ClientEvents[ClientEvent.RowSelected] = "setOrderDetailsTabLabel";
+
+var customerGrid = new GridModel(DataSourceType.SQLite, "Chinook", "Customers");
+customerGrid.Columns = new List<GridColumn>
+{
+    new GridColumn("customerid", "CustomerID") {PrimaryKey = true },
+    ...
+};
+customerGrid.AddLinkedGrid(invoiceGrid);
+customerGrid.ClientEvents[ClientEvent.RowSelected] = "setOrderTabLabel";
+
+/* Start rendering the Bootstrap tab HTML with Grid controls in the content sections */
+
+<div class="source">
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        @Tab("Customers", true)
+        @Tab("Orders", false)
+        @Tab("Order Details", false)
+    </ul>
+    <div class="tab-content" id="linkedGrids">
+        <div class="tab-pane fade show active" id="customers" role="tabpanel" aria-labelledby="customers-tab">
+            @(await new DbNetSuiteCore.GridControl(HttpContext).Render(customerGrid))
+        </div>
+        <div class="tab-pane fade" id="orders" role="tabpanel" aria-labelledby="orders-tab">
+            @(await new DbNetSuiteCore.GridControl(HttpContext).Render(invoiceGrid))
+        </div>
+        <div class="tab-pane fade" id="orderdetails" role="tabpanel" aria-labelledby="orderdetails-tab">
+                @(await new DbNetSuiteCore.GridControl(HttpContext).Render(invoiceLineGrid))
+        </div>
+    </div>
+</div>
+}
+
+<script type="text/javascript" class="source">
+function setOrderTabLabel(grid, args) {
+    $("button#orders-tab").html("Customer <b>" + grid.columnValue("customerid", args.selectedRow) + "</b> orders")
+}
+
+function setOrderDetailsTabLabel(grid, args) {
+    $("button#orderdetails-tab").html("Invoice <b>" + grid.columnValue("invoiceid", args.selectedRow) + "</b> details")
+}
+</script>
+
+@functions
+{
+    public static HtmlString Tab(string label, bool active)
+    {
+        string name = label.ToLower().Replace(" ", string.Empty);
+        return new HtmlString($"<li class=\"nav-item\" role=\"presentation\"><button class=\"nav-link {(active ? "active" : string.Empty)}\" id=\"{name}-tab\" data-bs-toggle=\"tab\" data-bs-target=\"#{name}\" type=\"button\" role=\"tab\" aria-controls=\"{name}\" aria-selected=\"{active.ToString().ToLower()}\">{label}</button></li>");
+    }
+}
+
+```
