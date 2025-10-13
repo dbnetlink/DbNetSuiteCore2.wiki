@@ -374,7 +374,7 @@ function setCityCaption(selectControl, args) {
 
 ## Enums
 ### LayoutType
-Controls the layout of the select, [search](#Searchable-bool) and [caption](#caption-string) elements
+Controls the layout of the select, [Searchable](#Searchable-bool) and [Caption](#caption-string) elements
 
 * Column
 * Row
