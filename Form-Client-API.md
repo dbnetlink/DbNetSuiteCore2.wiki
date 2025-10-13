@@ -13,7 +13,7 @@ parentControl: ComponentControl
 Returns an object containing references to any linked child controls keyed on ID of the controls
 ```ts
 childControls: Dictionary<ComponentControl>
-ts
+```
 ## Methods
 ### formControl
 Returns a a reference to the HTML form input, select or textarea control for the supplied column name.
