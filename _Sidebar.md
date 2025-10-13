@@ -27,4 +27,7 @@
     * [FormColumn](Form-Column)
       * [Constructor](Form-Column#Constructor)
       * [Properties](Form-Column#Properties)
+   * [Form Client API](Form-Client-API)
+      * [Properties](Form-Client-API#Properties)
+      * [Methods](Form-Client-API#Methods)
   * [Select Component](Select)
