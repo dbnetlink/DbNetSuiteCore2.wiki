@@ -251,10 +251,10 @@ Layout = LayoutType.Row
 ...
 ```
 #### Column layout
-<img alt="image" width="50%" src="https://github.com/user-attachments/assets/13f5f6d7-20bd-46b2-860b-624c69ebbcad" />
+<img alt="image" width="100px" src="https://github.com/user-attachments/assets/13f5f6d7-20bd-46b2-860b-624c69ebbcad" />
 
 #### Row Layout
-<img alt="image" height="50%" src="https://github.com/user-attachments/assets/c89624e8-9793-47b2-85d3-e2be4737dcf1" />
+<img alt="image" width="500px" src="https://github.com/user-attachments/assets/c89624e8-9793-47b2-85d3-e2be4737dcf1" />
 
 ### LinkedControl(ComponentModel)
 The LinkedControl property allows a child control (either a grid or another select) to be assigned to a parent select. The parent select will use the selected option Value as the PrimaryKey and the child control must define a column as a ForeignKey against which it will be matched.
