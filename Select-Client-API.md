@@ -36,7 +36,7 @@ function showSelectedCity(selectControl, args)
 ```
 ## Methods
 ### setCaption
-Sets the **Caption** content for the grid component. The [Caption](#caption) property must be given an initial value when configured.
+Sets the **Caption** content for the grid component. The [Caption](select-model#caption-string) property must be given an initial value when configured.
 ```ts
 setCaption(text: string)
 ```
