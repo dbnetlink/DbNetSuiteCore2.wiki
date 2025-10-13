@@ -16,7 +16,7 @@ Welcome to **DbNetSuiteCore** a data driven web reporting component for **.Net**
 
 At it's simplest **DbNetSuiteCore** can be added to any Razor page or view with just a few lines of code.
 
-```csharp
+```razor
 @page
 @using DbNetSuiteCore.Enums
 @using DbNetSuiteCore.Models
