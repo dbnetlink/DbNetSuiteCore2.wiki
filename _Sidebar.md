@@ -1,6 +1,7 @@
 * [Overview](Overview)
 * [Installation Guide](Installation)
 * [Usage](Usage)
+  * [Layout](Usage#layout)
 * [Components](Components)
   * [Grid Component](Grid-Component)
     * [Overview](Grid-Component#Overview)
