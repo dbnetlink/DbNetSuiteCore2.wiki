@@ -45,3 +45,4 @@
    * [Select Client API](Select-Client-API)
       * [Properties](Select-Client-API#Properties)
       * [Methods](Select-Client-API#Methods)
+  * [Models](Models)
