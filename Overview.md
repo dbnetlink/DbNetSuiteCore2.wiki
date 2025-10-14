@@ -26,9 +26,7 @@ At it's simplest **DbNetSuiteCore** can be added to any Razor page, MVC view or 
     @DbNetSuiteCore.Resources.StyleSheet() @* Add the stylesheet *@
 }
 @{
-    @* Pass the data source type, connection alias and table/view name to the model constructor *@
     GridModel customerGrid = new GridModel(DataSourceType.SQLite, "Northwind", "Customers");
-    @* Render the grid control *@
     @(await new DbNetSuiteCore.Control(HttpContext).Render(customerGrid))
 }
 @Section Script
