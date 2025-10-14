@@ -21,21 +21,18 @@ At it's simplest **DbNetSuiteCore** can be added to any Razor page, MVC view or 
 @using DbNetSuiteCore.Enums
 @using DbNetSuiteCore.Models
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
+@Section Styles
+{
     @DbNetSuiteCore.Resources.StyleSheet() @* Add the stylesheet *@
-</head>
-<body>
-    <main>
+}
 @{
     @* Pass the data source type, connection alias and table/view name to the model constructor *@
     GridModel customerGrid = new GridModel(DataSourceType.SQLite, "Northwind", "Customers");
     @* Render the grid control *@
     @(await new DbNetSuiteCore.Control(HttpContext).Render(customerGrid))
 }
-    </main>
+@Section Script
+{
     @DbNetSuiteCore.Resources.ClientScript() @* Add the client-side library *@
-</body>
-</html>
+}
 ```
