@@ -5,9 +5,9 @@
 **DbNetSuiteCore** is ideal for prototyping and smaller department applications where speed of delivery is the key. No npm, no JS frameworks, no separate api's. While **DbNetSuiteCore** is configured with a server-side models it also has a simple client-api that allows it to interface with client-side code. For example, intregration with 3rd party components such as charting
 
 Components can be linked together to create sophisticated UI's with a minimal amount of coding. The example below uses a select component to filter a grid component which in turn is linked to a child grid component. Each of the grid components is linked to a form component to allow the data to be updated. 
+
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/3f51b72b-ac4b-44ce-9a39-d1a8168a3951" />
 
-#### was created with the following code
 ```razor
 @{
     var orderDetailsGrid = new GridModel(DataSourceType.SQLite, "Northwind", "[Order Details]");
