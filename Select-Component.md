@@ -2,7 +2,7 @@ The Select component is a data selection component that makes it easy to select 
 
 For example, take this nesting of linked select components to create a series of dependent drop-down selections
 
-<img alt="image" src="https://github.com/user-attachments/assets/a26073ea-a4f9-448d-b2c5-f86955d98755" />
+<img alt="image" height="200px" src="https://github.com/user-attachments/assets/a26073ea-a4f9-448d-b2c5-f86955d98755" />
 
 Which was created using the following lines of code
 
