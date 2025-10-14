@@ -54,3 +54,38 @@ At it's simplest **DbNetSuiteCore** can be added to any Razor page, MVC view or 
     @DbNetSuiteCore.Resources.ClientScript() @* Add the client-side library *@
 }
 ```
+### Blazor Server
+```razor
+@page "/Customers"
+@attribute [StreamRendering]
+@using DbNetSuiteCore.Models
+@using DbNetSuiteCore.Constants
+@using DbNetSuiteCore.Enums
+@inject IHttpContextAccessor httpContextAccessor
+
+<PageTitle>Customers</PageTitle>
+
+<SectionContent SectionName="Styles">
+    @DbNetSuiteCore.Blazor.Resources.StyleSheet()
+</SectionContent>
+
+@{
+    var customerGridModel = new GridModel(DataSourceType.SQLite, "Chinook(sqlite)", "Customers");
+    customerGridModel.Columns = new List<GridColumn>
+    {
+        new GridColumn("customerid", "CustomerID") {PrimaryKey = true },
+        new GridColumn("firstname", "Forename"),
+        new GridColumn("lastname", "Surname"),
+        new GridColumn("email", "Email Address") {Format = FormatType.Email },
+        new GridColumn("address", "Address"),
+        new GridColumn("city", "City") { InitialSortOrder = SortOrder.Desc},
+        new GridColumn("postalcode", "Post Code"),
+    }; 
+}
+
+@(new DbNetSuiteCore.Blazor.Control(httpContextAccessor.HttpContext).Render(customerGridModel).Result)
+
+<SectionContent SectionName="Scripts">
+    @DbNetSuiteCore.Blazor.Resources.ClientScript()
+</SectionContent>
+```
