@@ -8,7 +8,7 @@ For example, take this nesting of linked grid components
 
 Which was created using the following lines of code
 
-```c#
+```razor
 @{
 	var customerColumns = new List<GridColumn>
 	{
