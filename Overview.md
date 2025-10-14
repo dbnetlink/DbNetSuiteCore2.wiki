@@ -1,4 +1,4 @@
-Welcome to **DbNetSuiteCore** a data driven web reporting component for **.Net** Core Razor pages, MVC views and Blazor Server. The component is designed to deliver exceptional functionality and performance with a minimal amount of coding. **DbNetSuiteCore** can be added to any **.Net** web application as a Nuget package and functions completely independently of any other elements of the page.
+Welcome to **DbNetSuiteCore** a data driven web reporting component for **.Net** Core [Razor page](usage#razor-pages), [MVC view](usage#mvc-views) or [Blazor Server page](usage#blazor-server). The component is designed to deliver exceptional functionality and performance with a minimal amount of coding. **DbNetSuiteCore** can be added to any **.Net** web application as a Nuget package and functions completely independently of any other elements of the page.
 
 **DbNetSuiteCore** allows you to create web reports that can be sorted, searched, filtered, linked and nested with just a small amount of code.
 
