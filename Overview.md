@@ -35,3 +35,22 @@ At it's simplest **DbNetSuiteCore** can be added to any Razor page, MVC view or 
     @DbNetSuiteCore.Resources.ClientScript() @* Add the client-side library *@
 }
 ```
+### MVC
+```razor
+@page
+@using DbNetSuiteCore.Enums
+@using DbNetSuiteCore.Models
+
+@Section Styles
+{
+    @DbNetSuiteCore.Resources.StyleSheet() @* Add the stylesheet *@
+}
+@{
+    GridModel customerGrid = new GridModel(DataSourceType.SQLite, "Northwind", "Customers");
+    @(await new DbNetSuiteCore.Control(Context).Render(customerGrid))
+}
+@Section Script
+{
+    @DbNetSuiteCore.Resources.ClientScript() @* Add the client-side library *@
+}
+```
