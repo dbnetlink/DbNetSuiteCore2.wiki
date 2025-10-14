@@ -47,7 +47,7 @@ At it's simplest **DbNetSuiteCore** can be added to any Razor page, MVC view or 
 }
 @{
     GridModel customerGrid = new GridModel(DataSourceType.SQLite, "Northwind", "Customers");
-    @(await new DbNetSuiteCore.Control(Context).Render(customerGrid))
+    @(await new DbNetSuiteCore.Control(Context).Render(customerGrid)) @* Use Context instead of HttpContext *@
 }
 @Section Script
 {
