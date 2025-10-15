@@ -1,5 +1,5 @@
 ## Constructor
-The constructors for the GridModel object pass in the minimal information required in order to be able to render a grid control and differ slightly based on the data source being used.
+The constructors for the **GridModel** object pass in the minimal information required in order to be able to render a grid control and differ slightly based on the data source being used.
 
 They can be grouped by the type of data source used as follows:
 
