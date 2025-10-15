@@ -29,8 +29,8 @@ var ordersGrid = new GridModel(DataSourceType.PostgreSql, "Sakila", "salesorder"
 ...
 var customerGridModel = new GridModel(DataSourceType.PostgreSql, "Sakila", "Customer join Address on Customer.Address_Id == Address.Address_Id join City on City.City_Id = Address.City_Id");
 ...
-var ordersGridParameters = new List<DbParameter>() { new DbParameter("orderDate", new DateTime(2006, 5, 1)) };
-var ordersGrid = new GridModel(DataSourceType.MySql, "Northwind", "GetOrdersBeforeDate", ordersGridParameters);
+var storedProcedureParams = new List<DbParameter>() { new DbParameter("orderDate", new DateTime(2006, 5, 1)) };
+var ordersGrid = new GridModel(DataSourceType.MySql, "Northwind", "GetOrdersBeforeDate", storedProcedureParams);
 ...
 ```
 #### Excel and JSON
