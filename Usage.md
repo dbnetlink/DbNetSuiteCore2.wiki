@@ -1,5 +1,5 @@
-Add DbNetSuiteCore to the ASP.Net Core pipeline
-After installing the package update the program.cs file in your ASP.NET Core web application and add DbNetSuiteCore to the ASP.NET Core pipeline as follows:
+Add **DbNetSuiteCore** to the ASP.Net Core pipeline
+After installing the package update the program.cs file in your ASP.NET Core web application and add **DbNetSuiteCore** to the ASP.NET Core pipeline as follows:
 
 ```csharp
 using DbNetSuiteCore.Middleware;
@@ -21,17 +21,17 @@ app.UseAuthorization();
 app.MapRazorPages();
 app.Run();
 ```
-Add DbNetSuiteCore styles and client-side script modules to your page/view or layout
-First include the styles that DbNetSuiteCore requires to your Razor page as follows. This should ideally be included in the HEAD section of your page.
+Add **DbNetSuiteCore** styles and client-side script modules to your page/view or layout
+First include the styles that **DbNetSuiteCore** requires to your Razor page as follows. This should ideally be included in the HEAD section of your page.
 
 ```razor
-@DbNetSuiteCore.Resources.StyleSheet()    // This line emits the CSS styles needed by DbNetSuiteCore 
+@DbNetSuiteCore.Resources.StyleSheet()    // This line emits the CSS styles needed by **DbNetSuiteCore** 
 ```
-Next include the client-side script required by DbNetSuiteCore. This is typically added near the bottom of your page or layout.
+Next include the client-side script required by **DbNetSuiteCore**. This is typically added near the bottom of your page or layout.
 ```razor
-@DbNetSuiteCore.Resources.ClientScript()  // This line emits the client-side JS used by DbNetSuiteCore
+@DbNetSuiteCore.Resources.ClientScript()  // This line emits the client-side JS used by **DbNetSuiteCore**
 ```
-If you are planning to use DbNetSuiteCore on multiple pages then it makes sense to create a Razor [Layout](https://learn.microsoft.com/en-us/aspnet/core/mvc/views/layout) page with the styles and client-script already included. Note that you can use DbNetSuiteCore in conjunction with other libraries for example Bootstrap. In these situations it optimal to include those libraries after the DbNetSuiteCore libraries e.g.
+If you are planning to use **DbNetSuiteCore** on multiple pages then it makes sense to create a Razor [Layout](https://learn.microsoft.com/en-us/aspnet/core/mvc/views/layout) page with the styles and client-script already included. Note that you can use **DbNetSuiteCore** in conjunction with other libraries for example Bootstrap. In these situations it optimal to include those libraries after the **DbNetSuiteCore** libraries e.g.
 ```razor
 <!DOCTYPE html>
 <html lang="en">
@@ -54,7 +54,7 @@ If you are planning to use DbNetSuiteCore on multiple pages then it makes sense 
 </html>
 ```
 Create a configurable model and then render the model in the page
-When it comes to rendering a control then you need to create an instance of the component configuration model which gives DbNetSuiteCore all the information it needs to create the render the component. The model does not need to be created inside the Razor page, it can be created in a service or controller and then passed to the Razor page or view via the Page or View model. In the example below we are rendering a simple example of the Grid component
+When it comes to rendering a control then you need to create an instance of the component configuration model which gives **DbNetSuiteCore** all the information it needs to create the render the component. The model does not need to be created inside the Razor page, it can be created in a service or controller and then passed to the Razor page or view via the Page or View model. In the example below we are rendering a simple example of the Grid component
 
 ```razor
 GridModel customerGrid = new GridModel(DataSourceType.MSSQL, "Northwind", "Customers");
