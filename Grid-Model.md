@@ -13,7 +13,7 @@ For relational databases (MSSQLServer, PostgreSQL, MySQL, Oracle and SQLite) the
 
 * dataSourceType ([DataSourceType](grid-model#datasourcetype)) - The type of database (MSSQLServer, PostgreSQL, MySQL and SQLite)
 * connectionAlias (string) - The connection alias or full connection string for the database
-* tableName (string) - The table,view or stored procedure name. Mutiple tables/views can be specified along with join information.
+* tableName (string) - The table, view or stored procedure name. Mutiple tables/views can be specified along with join information.
 
 For stored procedures there is an optional 4th parameters where the parameters stored procedure is supplied.
 
