@@ -12,7 +12,7 @@ They can be grouped by the type of data source used as follows
 ### Relational Database
 For relational databases (MSSQLServer, PostgreSQL, MySQL, Oracle and SQLite) the constructor always has the following 3 arguments (or 4 if passing parameters to a stored procedure)
 
-* dataSourceType (DataSourceType enum) - The type of database (MSSQLServer, PostgreSQL, MySQL and SQLite)
+* dataSourceType ([DataSourceType](select-model#DataSourceType)) - The type of database (MSSQLServer, PostgreSQL, MySQL, Oracle and SQLite)
 * connectionAlias (string) - The connection alias or full connection string for the database
 * tableName (string) - The table,view or stored procedure name. Mutiple tables/views can be specified along with join information.
 
@@ -74,7 +74,7 @@ var nobelPrizeSelect = new SelectModel(DataSourceType.JSON, System.Text.Json.Jso
 ### MongoDB
 The constructor for MongoDB is similar to that for relational databases except that the database name must be suppled as an additional property
 
-* dataSourceType (DataSourceType enum) - MongoDB
+* dataSourceType ([DataSourceType](select-model#DataSourceType)) - MongoDB
 * connectionAlias (string) - The connection to the MongoDB server (either as a connection alias or the full url)
 * tableName (string) - The name of the MongoDB database collection
 
@@ -89,7 +89,7 @@ var ordersSelect = new SelectModel(DataSourceType.MongoDB, "mongodb://localhost:
 ### File System
 The constructor when using the File system as a data source require the data source type and the path to the root folder
 
-* dataSourceType (DataSourceType enum) - FileSystem
+* dataSourceType ([DataSourceType](select-model#DataSourceType)) - FileSystem
 * url (string) - The path to root folder (relative or absolute)
 ```cs
 ...
@@ -114,7 +114,7 @@ countrySelect.Caption = "Country";
 ...
 ```
 
-### ClientEvents (Dictionary<SelectClientEvent, string>)
+### ClientEvents (Dictionary<[SelectClientEvent](#SelectClientEvent), string>)
 Assigns the name of client-side method invoked in response to the type of event specified. Details of the different types of event can be found here
 ```razor
 ...
@@ -132,7 +132,7 @@ invoiceSelect.ClientEvents[SelectClientEvent.OptionSelected] = "highlightQuantit
 ```
 Client-side events are covered more fully in the Events and Client-side API sections
 
-### Columns (IEnumerable<SelectColumn>)
+### Columns (IEnumerable<[SelectColumn](select-column)>)
 The Columns property allows you to define the list columns to be selected from the table(s)/view(s). Each column is defined using the SelectColumn object which allows additional properties to be associated with the column.
 ```cs
 ...
@@ -143,7 +143,7 @@ productsSelect.Columns = new List<SelectColumn>() {
 };
 ...
 ```
-The first column in the Columns list is always the value property of the select option. If only one column is defined then this column is also used for the text value. If a second column is defined then the value of this column is used for the text value. Any subsequent columns defined will have their values assigned as data attributes on the option element.
+The first column in the **Columns** list is always the value property of the select option. If only one column is defined then this column is also used for the text value. If a second column is defined then the value of this column is used for the text value. Any subsequent columns defined will have their values assigned as data attributes on the option element.
 
 In the example below the column values are presented in a table in the page when an option is selected using the client-side showEmployee method which takes the data attribute values and updates the table cells with them
 ```razor
@@ -233,7 +233,7 @@ customersSelect.FixedFilter = "{\"Country\": {\"$eq\": \"USA\"}}"; // Country = 
 customersSelect.FixedFilter = "{\"CompanyName\": {\"$regex\": \"^b\", \"$options\": \"i\"}}"; // Company name starts with 'b'
 ...
 ```
-### FixedFilterParameters (List<DbParameter>)
+### FixedFilterParameters (List<[DbParameter](models#dbparameter)>)
 Used in conjunction with the FixedFilter property to supply a parameterised filter which makes it easier to define filter values such as dates
 ```cs
 ...
@@ -243,7 +243,7 @@ invoiceSelect.FixedFilterParameters = new List<DbParameter>() { new DbParameter(
 ```
 **FixedFilterParameters** is only supported for the MSSQL, MySql, PostgreSql, Oracle and SQLite data source types.
 
-### Layout (LayoutType)
+### Layout ([LayoutType](#layouttype))
 Controls the layout of the select, search and caption elements of the control. The value can be either Column (default) or Row.
 ```cs
 ...
@@ -326,7 +326,7 @@ Limits the number of options returned by the select control.
 moviesSelect.QueryLimit = 200;
 ...
 ```
-### RowSelection (RowSelection)
+### RowSelection ([RowSelection](#RowSelection))
 Defines the behaviour of row selection. There are 3 options.
 
 * Single - Only single option can be selected an at any one time (default)
@@ -352,7 +352,7 @@ customerSelect.Size = 10;
 ```
 ## Methods
 
-### Bind (SelectClientEvent [eventType](https://github.com/v1/docs/select-enums#selectclientevent), string methodName)
+### Bind ([SelectClientEvent](#selectclientevent) eventType, string methodName)
 The Bind method allows a client-side event to be linked to a JavaScript method using the name of that method
 ```cs
 ...
