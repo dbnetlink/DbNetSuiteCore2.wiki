@@ -26,9 +26,9 @@ new FormColumn("customer_id", "Customer No.")
 ```
 If you want hide the database column name from inspection of the client-side code you can supply a column name alias as a 3rd argument by which you can reference the [column](form-client-api#formControlValue) in any client-side scripting events
 ```c#
-new FormColumn("customer_id", "Customer No.", "CustID")
+new FormColumn("customer_id", "Customer No.", "FooBar1")
 ...
-new FormColumn("ProductName", "Name", "ProdName")
+new FormColumn("ProductName", "Name", "FooBar2")
 ```
 ## Properties
 
