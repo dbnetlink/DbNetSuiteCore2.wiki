@@ -20,15 +20,15 @@ If set to true then any attempt to apply changes to a database will be prevented
 Model state can be preserved either on the client or the server. Saving model state on the server reduces the size of the messages sent between the browser and the server but will consumer memory on the server. If you are in a load balanced environment and want to use a separate server (such as a Redis server) to store the state on you can use the [UseDistributedServerCache](#UseDistributedServerCache) setting to assign the server name.
 
 ## UseDistributedServerCache
-If you want to use server state management and want to offload the storage of the model state onto a separate server or are in a load balanced environment you can set the value **UseDistributedServerCache** to "true" to let **DbNetSuiteCore** you are using a distributed cache service which **DbNetSuiteCore** will detect an use. 
+If you want to use server state management and want to offload the storage of the model state onto a separate server or are in a load balanced environment you can set the value **UseDistributedServerCache** to "true" to let **DbNetSuiteCore** you are using a distributed cache service which **DbNetSuiteCore** will detect and use. 
 
 ```json
 "ConnectionStrings": {
-  ...
+  \.\.\.
   "RedisServer": "localhost:6379"
 },
 "DbNetSuiteCore": {
-  ...
+  \.\.\.
   "UseDistributedServerCache": "true"
 }
 ```
