@@ -76,7 +76,7 @@ new GridColumn("InvoiceId", "Invoice ID") {PrimaryKey = true, DataOnly = true},
 ```
 
 ### Edit (bool)
-The Edit property will make a grid column editable by rendering the cell value inside a form contol. Values in that column can then be modfied and the changed applied to the database. The form controls can be configured with additonal properties in common with [Form columns](form-column). You must also include at least one other column that is defined as a primary key.
+The Edit property will make a grid column editable by rendering the cell value inside a form control. Values in that column can then be modfied and the changed applied to the database. The form controls can be configured with additional properties in common with [Form columns](form-column). You must also include at least one other column that is defined as a primary key.
 ```c#
 ...
 new GridColumn("ProductName", "Product Name") {Edit = true},
