@@ -42,7 +42,7 @@ new FormColumn("Description"){ColSpan = 4 },
 ...
 ```
 
-### ControlType (FormControlType)
+### ControlType ([FormControlType](form-model#FormControlType))
 Dictates the type form form control rendered for the column. By default the value is set to Auto which means the form control will make a best guess at what type of control to render based on information such as data type or of lookup options have been assigned. This can be overidden in most cases by assigning one of the control type below specifically.
 
 
@@ -116,15 +116,17 @@ For numeric values use a standard .Net numeric formatting string
 
 Formatting of dates and date/times should be generally be left to the control as input control demands a standard universal format.
 
-### HelpText
+### HelpText (string)
 The HelpText property provides means of adding some advisory help text to a control
 ```c#
 ...
 new FormColumn("HireDate") { MaxValue = DateTime.Today, HelpText = "Hire date cannot be after today", InitialValue = DateTime.Today },
 ...
 ```
+<img alt="image" src="https://github.com/user-attachments/assets/1bac21dd-d360-41a5-954d-72a06840631a" />
 
-### HtmlEditor (HtmlEditor)
+
+### HtmlEditor ([HtmlEditor](form-model#HtmlEditor))
 The HtmlEditor property allows a column to be rendered as as a WYSIWYG HTML editor so allow HTML content to be edited. The value assigned to the property is an enum that controls the type of HTML editor.
 ```c#
 ...
@@ -140,10 +142,10 @@ function addLicenseKey(formControl, args) {
 }
 ```
 
-The property will typically be used in conjunction with the ConfigureHtmlEditor event which can be used to apply custom configuration to the HTML editor
+The property will typically be used in conjunction with the [ConfigureHtmlEditor](#ConfigureHtmlEditor) event which can be used to apply custom configuration to the HTML editor
 
-### InitialSortOrder (SortOrder)
-By default when a form loads it will be sorted by the values in the PrimaryKey column. If you want the grid to be initially sorted by a different column or order then you can use the InitialSortOrder property
+### InitialSortOrder ([SortOrder](form-model#SortOrder))
+By default when a form loads it will be sorted by the values in the [PrimaryKey](primarykey-bool) column. If you want the grid to be initially sorted by a different column or order then you can use the **InitialSortOrder** property
 ```c#
 ...
 new FormColumn("City") {InitialSortOrder =  SortOrder.Asc},
@@ -165,7 +167,7 @@ Usually supplied as and argument to the constructor the Label property is used t
 new FormColumn("QuantityPerUnit", "Qty"),
 ...
 ```
-### Lookup (Lookup)
+### Lookup ([Lookup](models#lookup))
 By default when using the Lookup, LookupDictionary, LookupEnum, LookupList or LookupRange properties the rendered control will be a drop-down select control. If you specify the ControlType to be SelectMultiple then the rendered control will be a list that allow the selection of multiple options. If you set the ControlType to be Text then the options will be used to render an input control with a datalist which is used a menu of suggested values for the input
 
 The Lookup property is used to allow the user to select a foreign key database value based on a descriptive value from a drop-down selection control. The constructor of the Lookup object takes 3 parameters
@@ -273,9 +275,9 @@ new FormColumn("Phone") { Pattern = "^(?:\\+1)?\\s?\\(?\\d{3}\\)?[-.\\s]?\\d{3}[
 ```
 
 ### PrimaryKey (bool)
-The PrimaryKey property designates a column as containing a unique primary key value and is required by the form control. In most cases you don’t need to set the PrimaryKey property explicitly as it will be detected automatically from the database schema information.
+The **PrimaryKey** property designates a column as containing a unique primary key value and is required by the form control. In most cases you don’t need to set the **PrimaryKey** property explicitly as it will be detected automatically from the database schema information.
 ```c#
- var employeeForm = new FormModel(DataSourceType.SQLite, "Northwind(sqlite)", "Employees") {  };
+ var employeeForm = new FormModel(DataSourceType.SQLite, "Northwind", "Employees") {  };
  employeeForm.Columns = new List<FormColumn>()
  {
      new FormColumn("EmployeeID") {PrimaryKey = true},
@@ -283,10 +285,10 @@ The PrimaryKey property designates a column as containing a unique primary key v
      ...
  };
 ```
-### ReadOnly (ReadOnlyMode)
-The ReadOnly property is similar to the Disabled property in that it prevents any changes to the column. However the column is not greyed out and can be tabbed into.
+### ReadOnly ([ReadOnlyMode](form-model#ReadOnlyMode))
+The **ReadOnly** property is similar to the [Disabled](#disabled-bool) property in that it prevents any changes to the column. However the column is not greyed out and can be tabbed into.
 
-The property can be set to one of the following values InsertAndUpdate (read only in Insert and Update modes), InsertOnly ( read only in Insert mode), UpdateOnly (read only in Update modeI)
+The property can be set to one of the following values **InsertAndUpdate** (read only in Insert and Update modes), **InsertOnly** ( read only in Insert mode), **UpdateOnly** (read only in Update mode)
 ```c#
 ...
 new FormColumn("Name") { ReadOnly = ReadOnlyMode.UpdateOnly},
@@ -341,7 +343,7 @@ Defines the number of rows for a TextArea ControlType
 new FormColumn("Address") {ControlType = FormControlType.TextArea, TextAreaRows = 2},
 ...
 ```
-### TextTransform (TextTransform)
+### TextTransform ([TextTransform](#form-model#text-transform))
 Used to force the casing of entered text to be upper or lower case
 ```c#
 ...
