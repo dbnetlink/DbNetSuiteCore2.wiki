@@ -1,6 +1,6 @@
 ## DbParameter
 The DbParameter model allow for database parameter values to be defined for the [FixedFilterParameters](https://github.com/v1/docs/properties) or stored procedure parameters e.g.
-```cs
+```razor
 ...
 var customersGridParameters = new List<DbParameter>() { new DbParameter("isactive", false) };
 var customersGrid = new GridModel(DataSourceType.MySql, "Sakila(mysql)", "GetAllCustomers2", customersGridParameters);
