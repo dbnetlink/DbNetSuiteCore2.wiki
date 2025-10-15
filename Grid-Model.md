@@ -201,7 +201,7 @@ customersGrid.FixedFilter = "{\"Country\": {\"$eq\": \"USA\"}}"; // Country = 'U
 customersSelect.FixedFilter = "{\"CompanyName\": {\"$regex\": \"^b\", \"$options\": \"i\"}}"; // Company name starts with 'b'
 ...
 ```
-### FixedFilterParameters (List<DbParameter>)
+### FixedFilterParameters (List<[DbParameter](models#dbparameter)>)
 Used in conjunction with the FixedFilter property to supply a parameterised filter which makes it easier to define filter values such as dates
 ```c#
 ...
