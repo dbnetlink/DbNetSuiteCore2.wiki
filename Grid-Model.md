@@ -11,7 +11,7 @@ They can be grouped by the type of data source used as follows:
 #### Relational Database 
 For relational databases (MSSQLServer, PostgreSQL, MySQL, Oracle and SQLite) the constructor always has the following 3 arguments (or 4 if passing parameters to a stored procedure)
 
-* dataSourceType (DataSourceType enum) - The type of database (MSSQLServer, PostgreSQL, MySQL and SQLite)
+* dataSourceType ([DataSourceType](grid-model#datasourcetype) enum) - The type of database (MSSQLServer, PostgreSQL, MySQL and SQLite)
 * connectionAlias (string) - The connection alias or full connection string for the database
 * tableName (string) - The table,view or stored procedure name. Mutiple tables/views can be specified along with join information.
 
