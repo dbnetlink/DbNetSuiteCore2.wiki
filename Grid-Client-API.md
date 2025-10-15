@@ -149,6 +149,17 @@ function validateJournalEntry(formControl, args) {
     }  
 }
 ```
+### formControlDbValue
+Returns the value (before editing) of the grid form element for the supplied column name and row
+```ts
+formControlDbValue(columnName: string, row: HTMLTableRowElement) : []
+```
+### formControlValue
+Returns the current value of the grid form element for the supplied column name and row
+```ts
+formControlValue(columnName: string, row: HTMLTableRowElement) : []
+```
+
 ### rowSeriesData
 Returns all the values for a grid row as a JSON array. Typically used to pass data to a JS charting library. The property [IncludeJsonData ](https://github.com/v1/docs/gridmodel-properties#includejsondata-bool)must be set to true for the JSON data to be available.
 ```ts
