@@ -1,4 +1,4 @@
-# Form Column
+The **FormColumn** model defines properties for each column of the **FormModel** [Columns](Form-Model#columns-ienumerableformcolumn) property
 
 ## Constructor
 The constructors for the FormColumn object pass in the minimal information required in order to be able to render a form control.
