@@ -33,7 +33,7 @@ new FormColumn("ProductName", "Name", "ProdName")
 ## Properties
 
 ### ColSpan (int)
-The form model uses a grid system to layout the individual form controls with the overall number of colums controlled by the LayoutColumns property and the ColSpan property allows the width of the control to be extended by spanning multiple columns, the number of which are assigned to the property. Can be used in conjunction with the RowSpan property.
+The form model uses a grid system to layout the individual form controls with the overall number of colums controlled by the [LayoutColumns](form-model#layoutcolumns-int) property and the **ColSpan** property allows the width of the control to be extended by spanning multiple columns, the number of which are assigned to the property. Can be used in conjunction with the [RowSpan](#rowspan-int) property.
 ```c#
 ...
 new FormColumn("Film_Id"),
