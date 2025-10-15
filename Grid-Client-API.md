@@ -79,7 +79,7 @@ function highlightDiscontinued(gridControl, row) {
 }
 ```
 ### columnSeriesData
-Returns all the values for a grid column as a JSON array. Typically used to pass data to a JS charting library. The property [IncludeJsonData ](https://github.com/v1/docs/gridmodel-properties#includejsondata-bool)must be set to true for the JSON data to be available.
+Returns all the values for a grid column as a JSON array. Typically used to pass data to a JS charting library. The property [IncludeJsonData ](grid-model#includejsondata-bool)must be set to true for the JSON data to be available.
 ```ts
 columnSeriesData(columnName: string) : []
 ```
@@ -125,7 +125,7 @@ function renderChart(gridControl, args)
 }
 ```
 ### columnValue
-Returns the value of a column for the supplied column name and row. If no row is supplied it will use the currently selected row. It returns null if not matching column is found. If called from a [ValidateUpdate](https://github.com/v1/docs/gridmodel-events#validateupdate) event handler then the row will be the currently validated modified row.
+Returns the value of a column for the supplied column name and row. If no row is supplied it will use the currently selected row. It returns null if not matching column is found. If called from a [ValidateUpdate](grid-model#validateupdate) event handler then the row will be the currently validated modified row.
 ```ts
 columnValue(columnName: string, row: HTMLTableRowElement) : string|null
 ```
@@ -134,7 +134,7 @@ Parameters
 * row - reference to a table row
 
 ### highlightError
-For [editable](https://github.com/v1/docs/formcolumn-properties#edit-bool) columns, highlights the form control for the supplied column name as being in error. Typically called from a [ValidateUpdate](https://github.com/v1/docs/gridmodel-events#ValidateUpdate) event handler when the row is automatically set to the row currently being validated
+For [editable](grid-column#edit-bool) columns, highlights the form control for the supplied column name as being in error. Typically called from a [ValidateUpdate](grid-model#ValidateUpdate) event handler when the row is automatically set to the row currently being validated
 ```ts
 highlightError(columnName: string, row:HTMLRowElement = null)
 ```
@@ -161,7 +161,7 @@ formControlValue(columnName: string, row: HTMLTableRowElement) : []
 ```
 
 ### rowSeriesData
-Returns all the values for a grid row as a JSON array. Typically used to pass data to a JS charting library. The property [IncludeJsonData ](https://github.com/v1/docs/gridmodel-properties#includejsondata-bool)must be set to true for the JSON data to be available.
+Returns all the values for a grid row as a JSON array. Typically used to pass data to a JS charting library. The property [IncludeJsonData ](grid-model#includejsondata-bool)must be set to true for the JSON data to be available.
 ```ts
 rowSeriesData(columnName: string, columnValue:string, columnNames:string[]) : []
 ```
@@ -237,7 +237,7 @@ function renderChart(gridControl)
 }
 ```
 setCaption
-Sets the [Caption](https://github.com/v1/docs/properties) content for the grid component. The [Caption](https://github.com/v1/docs/properties) property must be given an initial value when configured.
+Sets the [Caption](grid-model#caption-string) content for the grid component. The [Caption](grid-model#caption-string) property must be given an initial value when configured.
 ```cs
 ...
 var customerGridModel = new GridModel(DataSourceType.SQLite, "Chinook", "Customers") { Caption = "Customer List"};
