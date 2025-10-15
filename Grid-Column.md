@@ -1,6 +1,4 @@
-
-# Grid Column
-The GridColumn model defines properties for each column of the GridModel
+The **GridColumn** model defines properties for each column of the **GridModel** [Columns](Grid-Model#columns-ienumerablegridcolumn) property
 ## Constructor
 
 The constructors for the GridColumn object pass in the minimal information required in order to be able to render a grid control.
