@@ -1,13 +1,10 @@
-
-# Form Model
-
 ## Constructor
 The constructors for the FormModel object pass in the minimal information required in order to be able to render a form control and differ slightly based on the data source being used. O
 
 They can be grouped by the type of data source used as follows
 
-#### MSSQL, PostgreSQL, MySQL and SQLite
-For relational databases (MSSQLServer, PostgreSQL, MySQL and SQLite) the constructor always has the following 3 arguments (or 4 if passing parameters to a stored procedure)
+#### Relational databases
+For relational databases (MSSQLServer, PostgreSQL, MySQL, Oracle and SQLite) the constructor always has the following 3 arguments (or 4 if passing parameters to a stored procedure)
 
 * dataSourceType (DataSourceType enum) - The type of database (MSSQLServer, PostgreSQL, MySQL and SQLite)
 * connectionAlias (string) - The connection alias or full connection string for the database
