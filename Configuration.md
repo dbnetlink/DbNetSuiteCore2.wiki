@@ -6,7 +6,7 @@ A number of **DbNetSuiteCore** features can be controlled by values in the **app
   "AllowConnectionString": "false",
   "UpdateDisabled": "false",
   "StateManagement": "Client",
-  "UseDistributedServerCache": ""
+  "UseDistributedServerCache": "false"
 }
 ```
 
