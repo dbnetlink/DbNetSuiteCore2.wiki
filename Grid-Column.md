@@ -83,7 +83,7 @@ new GridColumn("ProductName", "Product Name") {Edit = true},
 ...
 ```
 
-### Filter ([FilterType](grid-model#filtertype)
+### Filter ([FilterType](grid-model#filtertype))
 For columns with the Filter property set an input box or drop-down list will appear below the column heading that allows the user to filter the data based on values in the column.
 ```c#
 ...
@@ -165,7 +165,7 @@ For string formatting you can either use one of the standard string formatting c
 ### HelpText (string)
 Specifies help text for an editable column that will appear as a tooltip when hovering over the form control. See form column for more detail
 
-### Image ([Image](models#image)
+### Image ([Image](models#image))
 The Image property is used to provide information about the format of binary image data stored in a database column and the size of the image in the grid row
 ```c#
 ...
@@ -186,7 +186,7 @@ Usually supplied as and argument to the constructor the Label property is used t
 new GridColumn("QuantityPerUnit", "Quantity"),
 ...
 ```
-### Lookup ([Lookup](models#lookup)
+### Lookup ([Lookup](models#lookup))
 The Lookup property is used to replace a foreign key value with a textual description of that value without the need to join to the foreign key table. The constructor of the Lookup object takes 3 parameters
 
 * tableName - The lookup table or view name
@@ -284,6 +284,6 @@ The Style property allows a CSS style to be applied to the column.
 new GridColumn("BillingCountry", "Country") { Style = "background-color:gold; color:steelblue;"},
 ...
 ```
-### TextTransform ([TextTransform](grid-model#TextTransform)
+### TextTransform ([TextTransform](grid-model#TextTransform))
 Specifies if a value for an editable column should be forced to lower or uppercase. See form column for more detail
 
