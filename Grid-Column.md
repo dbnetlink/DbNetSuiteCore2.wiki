@@ -45,7 +45,7 @@ new GridColumn("ProductName", "Name", "ProdName")
 ...
 ```
 ## Properties
-### Aggregate ([AggregateType](grid-model#AggregateType)
+### Aggregate ([AggregateType](grid-model#AggregateType))
 Defines the type of Aggregate associated with a column. When an Aggregate is assigned to at least one column the data is automatically grouped by the non-aggregate columns
 ```c#
 ...
