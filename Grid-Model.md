@@ -17,7 +17,7 @@ For relational databases (MSSQLServer, PostgreSQL, MySQL, Oracle and SQLite) the
 
 For stored procedures there is an optional 4th parameters where the parameters stored procedure is supplied.
 
-* parameters (List<[DbParameter](model#dbparameter)>) - A list of named parameters with values expected by the stored procedure. If the stored procedure does not have any parameters an empty list should be supplied.
+* parameters (List<[DbParameter](models#dbparameter)>) - A list of named parameters with values expected by the stored procedure. If the stored procedure does not have any parameters an empty list should be supplied.
 
 See below for examples of constructors
 
