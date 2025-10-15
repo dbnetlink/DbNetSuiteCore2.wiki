@@ -4,6 +4,7 @@
   * [Razor Pages](Usage#razor-pages)
   * [MVC Views](Usage#mvc-views)
   * [Blazor Server](Usage#blazor-server)
+* [Configuration](Configuration)
 * [Components](Components)
   * [Grid Component](Grid-Component)
     * [Overview](Grid-Component#Overview)
