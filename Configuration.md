@@ -24,11 +24,9 @@ If you want to use server state management and want to offload the storage of th
 
 ```json
 "ConnectionStrings": {
-  \.\.\.
-  "RedisServer": "localhost:6379"
+   "RedisServer": "localhost:6379"
 },
 "DbNetSuiteCore": {
-  \.\.\.
   "UseDistributedServerCache": "true"
 }
 ```
