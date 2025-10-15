@@ -53,8 +53,7 @@ customerForm.Caption = "Customers";
 ...
 ```
 
-
-### ClientEvents (Dictionary<FormClientEvent, string>)
+### ClientEvents (Dictionary<[FormClientEvent](form-model#formclientevent), string>)
 Assigns the name of client-side method invoked in response to the type of event specified. Details of the different types of event can be found here
 ```csharp
 ...
@@ -74,7 +73,7 @@ productForm.ClientEvents[FormClientEvent.ValidateUpdate] = "validateReOrderLevel
 ```
 Client-side events are covered more fully in the Events and Client-side API sections
 
-### Columns (IEnumerable<FormColumn>)
+### Columns (IEnumerable<[FormColumn](form-column)>)
 The Columns property allows you to define the table columns that will editable in the form. Each column is defined using the FormColumn object which allows properties to be associated with the column.
 ```csharp
 ...
@@ -116,8 +115,8 @@ customersForm.FixedFilter = "{\"Country\": {\"$eq\": \"USA\"}}"; // Country = 'U
 customersForm.FixedFilter = "{\"CompanyName\": {\"$regex\": \"^b\", \"$options\": \"i\"}}"; // Company name starts with 'b'
 ...
 ```
-### FixedFilterParameters (List<DbParameter>)
-Used in conjunction with the FixedFilter property to supply a parameterised filter which makes it easier to define filter values such as dates
+### FixedFilterParameters (List<[DbParameter](models#dbparameter)>)
+Used in conjunction with the [FixedFilter](#fixedfilter-string) property to supply a parameterised filter which makes it easier to define filter values such as dates
 ```csharp
 ...
 invoiceForm.FixedFilter = "InvoiceDate >= @EarliestDate";
@@ -207,7 +206,7 @@ customerForm.ReadOnly = (user.Role != "admin");
 ### Search (bool)
 Controls the availability of the Search Dialog button in the toolbar. Set to true by default. The columns that appear in the search dialog are controlled by the grid column Search property.
 
-### ToolbarPosition (ToolbarPosition)
+### ToolbarPosition ([ToolbarPosition](form-model#toolbarposition))
 Specifies the position or absence of the Grid toolbar. Default is Top
 ```csharp
 ...
@@ -216,7 +215,7 @@ invoiceLineGridModel.ToolbarPosition = ToolbarPosition.Hidden;
 ```
 
 ## Methods
-## Bind (FormClientEvent [eventType](https://github.com/v1/docs/formmodel-enums#FormClientEvent), string methodName)
+## Bind ([FormClientEvent](#FormClientEvent) eventType, string methodName)
 The Bind method allows a client-side event to be linked to a JavaScript method using the name of that method
 
 ```c#
