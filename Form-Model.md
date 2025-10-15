@@ -6,7 +6,7 @@ They can be grouped by the type of data source used as follows
 #### Relational databases
 For relational databases (MSSQLServer, PostgreSQL, MySQL, Oracle and SQLite) the constructor always has the following 3 arguments (or 4 if passing parameters to a stored procedure)
 
-* dataSourceType (DataSourceType enum) - The type of database (MSSQLServer, PostgreSQL, MySQL and SQLite)
+* dataSourceType ([DataSourceType](#DataSourceType)) - The type of database (MSSQLServer, PostgreSQL, MySQL and SQLite)
 * connectionAlias (string) - The connection alias or full connection string for the database
 * tableName (string) - The table name.
 
@@ -26,7 +26,7 @@ Excel and JSON data source types are not supported by the Form control
 #### MongoDB
 The constructor for MongoDB is similar to that for relational databases except that the database name must be suppled as an additional property
 
-dataSourceType (DataSourceType enum) - MongoDB
+dataSourceType ([DataSourceType](#DataSourceType)) - MongoDB
 
 connectionAlias (string) - The connection to the MongoDB server (either as a connection alias or the full url)
 
