@@ -101,7 +101,7 @@ var moviesForm = new FormModel(DataSourceType.MongoDB, "MongoDb(remote)", "movie
 Setting the Delete property to true adds a button to the toolbar that allows a user to delete the current record. The user is always asked to confirm the deletion.
 
 ### FixedFilter (string)
-Defines a filter that restricts the rows returned to the form. All searching in the form is in the context of this filter. For RDBMS data sources the property can used in conjunction with the FixedFilterParameters property which makes it easier to use non-string data types such as dates in the filter
+Defines a filter that restricts the rows returned to the form. All searching in the form is in the context of this filter. For RDBMS data sources the property can used in conjunction with the [FixedFilterParameters](#fixedfilterparameters-listdbparameter) property which makes it easier to use non-string data types such as dates in the filter
 ```csharp
 ...
 productForm.FixedFilter = "UnitPrice > 50";
@@ -123,7 +123,7 @@ invoiceForm.FixedFilter = "InvoiceDate >= @EarliestDate";
 invoiceForm.FixedFilterParameters = new List<DbParameter>() { new DbParameter("@EarliestDate", DateTime.Today.AddDays(-60))};
 ...
 ```
-FixedFilterParameters is only supported for the MSSQL, MySql, PostgreSql and SQLite data source types.
+**FixedFilterParameters** is only supported for the MSSQL, MySql, PostgreSql, Oracle and SQLite data source types.
 ### Insert (bool)
 Setting the Insert property to true adds a button to the toolbar that allows a user to add a new record to the table.
 
