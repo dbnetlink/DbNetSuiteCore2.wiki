@@ -91,9 +91,8 @@ var ordersGrid = new GridModel(DataSourceType.MongoDB, "mongodb://localhost:2701
 #### File System
 The constructor when using the File system as a data source require the data source type and the path to the root folder
 
-dataSourceType (DataSourceType enum) - FileSystem
-
-url (string) - The path to root folder (relative or absolute)
+* dataSourceType (DataSourceType enum) - FileSystem
+* url (string) - The path to root folder (relative or absolute)
 
 ```c#
 ...
@@ -119,7 +118,7 @@ customerGrid.Caption = "Northwind Customers";
 ```
 
 
-### ClientEvents (Dictionary<GridClientEvent, string>)
+### ClientEvents (Dictionary<[GridClientEvent](grid-model#gridclientevent), string>)
 Assigns the name of client-side method invoked in response to the type of event specified. Details of the different types of event can be found here
 ```c#
 ...
@@ -144,7 +143,7 @@ invoiceGrid.ClientEvents[GridClientEvent.CellTransform] = "highlightQuantity";
 ```
 Client-side events are covered more fully in the Events and Client-side API sections
 
-### Columns (IEnumerable<GridColumn>)
+### Columns (IEnumerable<[GridColumn](grid-column)>)
 The Columns property allows you to define the list columns to be selected from the table(s)/view(s). Each column is defined using the GridColumn object which allows additional properties to be associated with the column.
 ```c#
 ...
@@ -211,7 +210,7 @@ invoiceGrid.FixedFilterParameters = new List<DbParameter>() { new DbParameter("@
 ```
 FixedFilterParameters is only supported for the MSSQL, MySql, PostgreSql and SQLite data source types.
 
-### HeadingMode (HeadingMode)
+### HeadingMode ([HeadingMode](#headingmode))
 To hide the headings set the HeadingMode to Hidden. If you have a grid with a lot of rows you can set the HeadingMode to Frozen which will pin the headings to the top of the browser window as you scroll through the rows
 ```c#
 ...
@@ -262,7 +261,7 @@ categoryChartGrid.Bind(GridClientEvent.PageLoaded, "renderChart");
 ```
 ### LinkedControl (ComponentModel)
 The LinkedControl property allows a child control (grid or form) to be assigned to a parent grid. The parent grid must define a column as a PrimaryKey and the child control must define the column to be matched against as a ForeignKey
-```c#
+```razor
 var invoiceLineGrid = new GridModel("Invoice_items");
 invoiceLineGrid.Columns = new List<GridColumn>
 {
@@ -329,10 +328,10 @@ It is possible to assign more than one child grid to a parent grid
  filmGrid.LinkedControl = actorsGrid;
  filmGrid.LinkedControl = categoryGrid;
 ```
-### MultiRowSelectLocation (MultiRowSelectLocation)
+### MultiRowSelectLocation ([MultiRowSelectLocation](#multirowselectlocation))
 Used in conjunction with RowSelection when set to Multiple
 
-### NestedGrid (GridModel)
+### NestedGrid ([GridModel](grid-model))
 Assiging a grid model to the NestedGrid property will make that grid a child of the grid. A parent grid must define a column as a PrimaryKey and a nested child grid must defined a column as a ForeignKey. Nesting can have as many levels as necessary.
 ```c#
 var invoiceLineGrid = new GridModel("Invoice_items");
@@ -371,7 +370,7 @@ filmGrid.NestedGrid = categoryGrid;
 ...
 ```
 ### OptimizeForLargeDataset (Boolean)
-Set this property to true if you want to browse very large datasets (more than 10,000 rows) as this will perform pagination at the database level which will make the grid control much faster and reduce memory consumption on the server.
+Set this property to true if you want to browse large datasets (more than 10,000 rows) as this will perform pagination at the database level which will make the grid control much faster and reduce memory consumption on the server.
 ```c#
 ...
 messageLogGrid.OptimizeForLargeDataset = true;
@@ -386,7 +385,7 @@ moviesGrid.QueryLimit = 200;
 ```
 
 
-### RowSelection (RowSelection)
+### RowSelection ([RowSelection](#rowselection))
 Defines the behaviour of row selection. There are 3 options.
 
 * Single - Only single row can be selected an at any one time (default)
@@ -404,7 +403,7 @@ Controls the availability of the Search Dialog button in the toolbar. Set to tru
 invoiceLineGridModel.Search = true;
 ...
 ```
-### ToolbarPosition (ToolbarPosition)
+### ToolbarPosition ([ToolbarPosition](#ToolbarPosition))
 Specifies the position or absence of the Grid toolbar. Default is Top
 ```c#
 ...
@@ -413,7 +412,7 @@ invoiceLineGridModel.ToolbarPosition = ToolbarPosition.Hidden;
 ```
 Note that when the toolbar us Hidden then all the selected rows will be displayed as a single page
 
-### ViewDialog (ViewDialog)
+### ViewDialog ([ViewDialog](models#viewdialog))
 The ViewDialog model is used to configure the View Dialog that can be used to display more detailed information about a selected row in a grid.
 ```c#
 ...
@@ -427,7 +426,7 @@ The ViewDialog model has the following properties:
 * MaxWidth- The maximum width of the dialog in pixels. If the width is exceeded then scrollbars will be added
 
 ## Methods
-### Bind (GridClientEvent [eventType](https://github.com/v1/docs/gridmodel-enums#GridClientEvent), string methodName)
+### Bind ([GridClientEvent](#GridClientEvent) eventType, string methodName)
 The Bind method allows a client-side event to be linked to a JavaScript method using the name of that method
 
 ```c#
@@ -481,7 +480,7 @@ function highlightDiscontinued(gridControl, row) {
 ...
 ```
 ## Events
-Events are a way in which you can interact with the grid control [client-side API](https://github.com/v1/docs/grid-client-side-api) and allows you to react to certain client-side events raised by the control using JavaScript
+Events are a way in which you can interact with the grid control [client-side API](grid-client-api) and allows you to react to certain client-side events raised by the control using JavaScript
 
 ```c#
 ...
@@ -593,7 +592,7 @@ invoiceGrid.ClientEvents[GridClientEvent.SelectedRowsUpdated] = "showSelectedRow
 </script>
 ```
 ### ValidateUpdate
-This event can be used to apply client-side validation when a user attempt to apply changed made to [editable](https://github.com/v1/docs/gridcolumn-properties#edit-bool) columns. The event is invoked for each grid row that contains modified values and you can use the [formControlValue](#) method to get the current value of an editable column in the form or [columnValue](#) for a non-editable column. Validation is deemed to have failed if the client-side [highlightError](#) method is called or the message property is set to a value. If validation fails then the update is cancelled.
+This event can be used to apply client-side validation when a user attempt to apply changed made to [editable](grid-column#edit-bool) columns. The event is invoked for each grid row that contains modified values. You can use the [columnValue](grid-client-api#columnvalue) method to get the current value of an editable column in the form or the database value for a non-editable column. Validation is deemed to have failed if the client-side [highlightError](grid-client-api#highlightError) method is called or the message property is set to a value. If validation fails then the update is cancelled.
 
 The second parameter passed to the method contains the following properties.
 
@@ -643,7 +642,7 @@ function setFileName(sender, args) {
 ```
 ## Enums
 ### AggregateType
-Defines the type of Aggregate associated with a [GridColumn](https://github.com/v1/docs/properties-1)
+Defines the type of Aggregate associated with a [GridColumn](grid-column#Aggregate-AggregateType)
 
 * None
 * Sum
