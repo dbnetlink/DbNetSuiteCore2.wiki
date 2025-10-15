@@ -45,7 +45,7 @@ new GridColumn("ProductName", "Name", "ProdName")
 ...
 ```
 ## Properties
-### Aggregate (AggregateType)
+### Aggregate ([AggregateType](grid-model#AggregateType)
 Defines the type of Aggregate associated with a column. When an Aggregate is assigned to at least one column the data is automatically grouped by the non-aggregate columns
 ```c#
 ...
@@ -83,7 +83,7 @@ new GridColumn("ProductName", "Product Name") {Edit = true},
 ...
 ```
 
-### Filter (FilterType)
+### Filter ([FilterType](grid-model#filtertype)
 For columns with the Filter property set an input box or drop-down list will appear below the column heading that allows the user to filter the data based on values in the column.
 ```c#
 ...
@@ -165,14 +165,14 @@ For string formatting you can either use one of the standard string formatting c
 ### HelpText (string)
 Specifies help text for an editable column that will appear as a tooltip when hovering over the form control. See form column for more detail
 
-### Image (Image)
+### Image ([Image](models#image)
 The Image property is used to provide information about the format of binary image data stored in a database column and the size of the image in the grid row
 ```c#
 ...
 new GridColumn("Photo") { Image = new Image(ImageType.Jpeg, 50)},
 ...
 ```
-### InitialSortOrder (SortOrder)
+### InitialSortOrder ([SortOrder](grid-model#sortorder))
 By default when a grid loads it will be sorted by the values in the first column in ascending order. If you want the grid to be initially sorted by a different column or order then you can use the InitialSortOrder property
 ```c#
 ...
@@ -186,7 +186,7 @@ Usually supplied as and argument to the constructor the Label property is used t
 new GridColumn("QuantityPerUnit", "Quantity"),
 ...
 ```
-### Lookup (Lookup)
+### Lookup ([Lookup](models#lookup)
 The Lookup property is used to replace a foreign key value with a textual description of that value without the need to join to the foreign key table. The constructor of the Lookup object takes 3 parameters
 
 * tableName - The lookup table or view name
@@ -284,6 +284,6 @@ The Style property allows a CSS style to be applied to the column.
 new GridColumn("BillingCountry", "Country") { Style = "background-color:gold; color:steelblue;"},
 ...
 ```
-### TextTransform (TextTransform)
+### TextTransform ([TextTransform](grid-model#TextTransform)
 Specifies if a value for an editable column should be forced to lower or uppercase. See form column for more detail
 
