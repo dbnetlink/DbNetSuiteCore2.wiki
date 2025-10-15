@@ -60,4 +60,4 @@ Which was created using the following lines of code
 	@(await new DbNetSuiteCore.GridControl(HttpContext).Render(customer[GridModel](https://github.com/v1/docs/constructors)))
 }
 ```
-Creating Grid components requires the configuration of 2 types of object, the GridModel and the [GridColumn](https://github.com/v1/docs/constructors-1)
+Creating Grid components requires the configuration of 2 types of object, the [GridModel](grid-model) and the [GridColumn](grid-model)
