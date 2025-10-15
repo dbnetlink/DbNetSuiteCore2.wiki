@@ -11,7 +11,7 @@ They can be grouped by the type of data source used as follows:
 #### Relational Database 
 For relational databases (MSSQLServer, PostgreSQL, MySQL, Oracle and SQLite) the constructor always has the following 3 arguments (or 4 if passing parameters to a stored procedure)
 
-* dataSourceType ([DataSourceType](grid-model#datasourcetype) enum) - The type of database (MSSQLServer, PostgreSQL, MySQL and SQLite)
+* dataSourceType ([DataSourceType](grid-model#datasourcetype)) - The type of database (MSSQLServer, PostgreSQL, MySQL and SQLite)
 * connectionAlias (string) - The connection alias or full connection string for the database
 * tableName (string) - The table,view or stored procedure name. Mutiple tables/views can be specified along with join information.
 
@@ -36,7 +36,7 @@ var ordersGrid = new GridModel(DataSourceType.MySql, "Northwind", "GetOrdersBefo
 #### Excel and JSON
 For for file or url data sources (Excel or JSON) the constructor always has the following 2 arguments:
 
-* dataSourceType (DataSourceType enum) - The type of file (Excel or JSON)
+* dataSourceType ([DataSourceType](grid-model#datasourcetype)) - The type of file (Excel or JSON)
 * filePath (string) - The file name or url of the data source
 
 For Excel there is an optional 3rd parameters where the name of the worksheet can be supplied
@@ -75,7 +75,7 @@ var gridModel = new GridModel(DataSourceType.JSON, System.Text.Json.JsonSerializ
 #### MongoDB
 The constructor for MongoDB is similar to that for relational databases except that the database name must be suppled as an additional property
 
-* dataSourceType (DataSourceType enum) - MongoDB
+* dataSourceType ([DataSourceType](grid-model#datasourcetype)) - MongoDB
 * connectionAlias (string) - The connection to the MongoDB server (either as a connection alias or the full url)
 * tableName (string) - The name of the MongoDB database collection
 
@@ -91,7 +91,7 @@ var ordersGrid = new GridModel(DataSourceType.MongoDB, "mongodb://localhost:2701
 #### File System
 The constructor when using the File system as a data source require the data source type and the path to the root folder
 
-* dataSourceType (DataSourceType enum) - FileSystem
+* dataSourceType ([DataSourceType](grid-model#datasourcetype)) - FileSystem
 * url (string) - The path to root folder (relative or absolute)
 
 ```c#
