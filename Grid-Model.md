@@ -102,6 +102,49 @@ var imagesGrid = new GridModel(DataSourceType.FileSystem, "C:\\Users\\username\\
 ...
 ```
 ## Properties
+### ApiRequestHeaders (Dictionary<string,string>)
+The **ApiRequestHeaders** property allows a request header value to be passed to a JSON API call. Only applies to the JSON data source type.
+```c#
+...
+var latitude = HttpContext.Request.Query["latitude"];
+var longitude = HttpContext.Request.Query["longitude"];
+var gridModel = new GridModel(DataSourceType.JSON, $"https://api.ratings.food.gov.uk/Establishments?longitude={longitude}&latitude={latitude}&maxDistanceLimit=10");
+gridModel.ApiRequestHeaders["x-api-version"] = "2";
+...
+```
+### ApiRequestParameters (Dictionary<string,string>)
+The **ApiRequestParameters ** property allows a request parameter value to be passed to a JSON API call. Only applies to the JSON data source type. The difference between putting the parameters directly into the Url in the [constructor](#Excel-and-JSON) and supplying then via the **ApiRequestParameters** is that they can be updated using the client-side API to refresh the grid data.
+```c#
+...
+var gridModel = new GridModel(DataSourceType.JSON, $"https://api.ratings.food.gov.uk/Establishments");
+
+gridModel.Caption = ViewData["title"].ToString();
+gridModel.ApiRequestHeaders["x-api-version"] = "2";
+gridModel.ApiRequestParameters["name"] = "xxxxxxxxx";
+gridModel.ApiRequestParameters["latitude"] = "";
+gridModel.ApiRequestParameters["longitude"] = "";
+gridModel.ApiRequestParameters["maxDistanceLimit"] = "";
+gridModel.ApiRequestParameters["businessTypeId"] = "";
+gridModel.ClientEvents[GridClientEvent.Initialised] = "saveGridRef";
+...
+```
+```js
+<script>
+function updateParams(longitude,latitude)
+{
+    var params = {}
+    params.latitude = latitude;
+    params.longitude = longitude;
+    params.name = '';
+    window.foodRatingsGrid.updateApiRequestParameters(params);
+}
+
+function saveGridRef(sender, args)
+{
+    window.foodRatingsGrid = sender;
+}
+</script>
+```
 ### Cache (bool)
 If set to true it will cache the data source in memory to improve performance. Only applies to the JSON data source type
 ```c#
