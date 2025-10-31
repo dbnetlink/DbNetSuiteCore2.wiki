@@ -371,6 +371,104 @@ function setCityCaption(selectControl, args) {
 }
 ...
 ```
+## Events
+Events are a way in which you can interact with the select control client-side API and allows you to react to certain client-side events raised by the control using JavaScript
+
+```razor
+...
+ var fileSelect = new SelectModel(DataSourceType.FileSystem, "/data/files") {  Searchable = true};
+ fileSelect.Columns = new List<SelectColumn>()
+ {
+     new SelectColumn(FileSystemColumn.Name.ToString())
+ };
+
+ fileSelect.ClientEvents[SelectClientEvent.OptionSelected] = "showImage";
+
+ @(await new DbNetSuiteCore.SelectControl(HttpContext).Render(fileSelect))
+...
+```
+```js
+<script>
+    function showImage(selectControl, args) {
+        var selectedOption = args.selectedOptions[0]
+        document.querySelector("#flowerImage").src = selectedOption.dataset.path
+    }
+</script>
+```
+Invoked methods are passed a reference to the client-side select object from which the client-side API can be accessed and a second parameter that has different properties depending on the event.
+
+The following events are available
+
+### Initialised
+This event is fired once after the select first loads.
+
+### OptionsLoaded
+This event is fired every time the options in the select are loaded. For example, after [searching](https://github.com/v1/docs/selectmodel-properties#searchable) the options or when a [linked](https://github.com/v1/docs/selectmodel-properties#linkedcontrol) select has it’s options refreshed due to a change in the parent select.
+
+### OptionSelected
+This event is invoked whenever an option is selected. The second argument passed to the method has the following properties:
+
+selectedOptions - An array of the selected options. The array will only every contain 1 option unless the [RowSelection](select-model#rowselection) property has been set to multiple
+
+```razor
+  var employeeSelect = new SelectModel(DataSourceType.SQLite, "Northwind(sqlite)", "Employees") { Caption = "Employees" };
+  employeeSelect.Columns = new List<SelectColumn>()
+  {
+      new SelectColumn("EmployeeID"),
+      new SelectColumn("coalesce(LastName,'') || ', ' || coalesce(FirstName,'') as full_name"),
+      new SelectColumn("LastName"),
+      new SelectColumn("FirstName"),
+      new SelectColumn("Title"),
+      new SelectColumn("TitleOfCourtesy"),
+      new SelectColumn("BirthDate"),
+      new SelectColumn("HireDate"),
+      new SelectColumn("Address"),
+      new SelectColumn("City"),
+      new SelectColumn("Region"),
+      new SelectColumn("PostalCode"),
+      new SelectColumn("Country"),
+      new SelectColumn("HomePhone"),
+      new SelectColumn("Extension"),
+      new SelectColumn("Photo"),
+      new SelectColumn("Notes"),
+      new SelectColumn("ReportsTo") {Lookup = new Lookup("employees","EmployeeID","LastName || ',' || FirstName")}
+  }; 
+
+  employeeSelect.ClientEvents[SelectClientEvent.OptionSelected] = "showEmployee";
+
+  @(await new DbNetSuiteCore.SelectControl(HttpContext).Render(employeeSelect))
+    <hr />
+    <table>
+        @foreach (var column in employeeSelect.Columns.Skip(2).ToList())
+        {
+            <tr>
+                <td style="font-weight:bold">@column.Expression</td>
+                <td id="@column.Expression.ToLower()"></td>
+            </tr>
+        }
+    </table>
+
+```
+```js
+<script>
+    function showEmployee(selectControl, args) {
+        let selectedOption = args.selectedOptions[0]
+
+        for (var name in selectedOption.dataset) {
+            var el = document.querySelector(`#${name}`)
+            if (!el) {
+                continue
+            }
+            if (name == 'photo') {
+                el.innerHTML = `<img src="data:image/jpg;base64,${selectedOption.dataset[name]}" style="max-height:100px"/>`
+            }
+            else {
+                el.innerText = selectedOption.dataset[name]
+            }
+        }
+    }
+</script>
+```
 
 ## Enums
 ### LayoutType
