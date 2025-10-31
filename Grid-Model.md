@@ -676,6 +676,7 @@ gridModel.ClientEvents[GridClientEvent.FileDownload] = "setFileName";
     }
 }
 ...
+```
 ```js
 <script>
 function setFileName(sender, args) { 
