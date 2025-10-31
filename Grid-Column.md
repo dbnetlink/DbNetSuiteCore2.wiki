@@ -73,11 +73,22 @@ new GridColumn("InvoiceId", "Invoice ID") {PrimaryKey = true, DataOnly = true},
 ...
 ```
 
-### Edit (bool)
-The Edit property will make a grid column editable by rendering the cell value inside a form control. Values in that column can then be modfied and the changed applied to the database. The form controls can be configured with additional properties in common with [Form columns](form-column). You must also include at least one other column that is defined as a primary key.
+### FormColumn([FormColumn](form-column))
+When assigned the FormColumn property will make a grid column editable by rendering the cell value inside a form control. Values in that column can then be modfied and the changed applied to the database. The form controls can be configured with additional properties in common with [Form columns](form-column). You must also include at least one other column that is defined as a primary key.
 ```c#
 ...
-new GridColumn("ProductName", "Product Name") {Edit = true},
+ productGrid.Columns = new List<GridColumn>() {
+     new GridColumn("ProductID","ID") { DataOnly = true, PrimaryKey = true},
+     new GridColumn("ProductName", "Name") {FormColumn = new FormColumn() { Required = true, MinLength = 3, MaxLength = 50 } },
+     new GridColumn("SupplierID","Supplier") {FormColumn = new FormColumn() {Required = true}, Lookup = new Lookup("Suppliers", "SupplierId", "CompanyName") },
+     new GridColumn("CategoryID","Category") { Lookup = new Lookup("Categories", "CategoryID", "CategoryName"),FormColumn = new FormColumn() {Required = true, HelpText = "Select a category for the product" } },
+     new GridColumn("QuantityPerUnit", "Qty"){FormColumn = new FormColumn() },
+     new GridColumn("UnitPrice", "Price") {FormColumn = new FormColumn() {Required = false }, Format = "c" },
+     new GridColumn("UnitsInStock", "Stock") {FormColumn = new FormColumn() { Required = false, MinValue = 0 } },
+     new GridColumn("UnitsOnOrder", "On Order") {FormColumn = new FormColumn() { Required = false } },
+     new GridColumn("ReorderLevel", "Re-order Level") {FormColumn = new FormColumn() {Required = true, MaxValue = 50, LookupRange = Enumerable.Range(0,50) } },
+     new GridColumn("Discontinued") { DataType = typeof(bool), FormColumn = new FormColumn(){HelpText = "Discontinued products must have a re-order level of 0" } }
+ };
 ...
 ```
 
