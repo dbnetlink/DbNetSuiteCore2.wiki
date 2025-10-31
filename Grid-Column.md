@@ -121,7 +121,6 @@ invoiceGrid.Columns = new List<GridColumn>
     ...
 };
 ...
-```
 var customerGrid = new GridModel(DataSourceType.SQLite, "Chinook(sqlite)", "Customers");
 customerGrid.Columns = new List<GridColumn>
 {
