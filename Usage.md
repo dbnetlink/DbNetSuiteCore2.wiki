@@ -81,7 +81,7 @@ productsGrid.Columns = new List<GridColumn>() {
 customerGrid.Bind(ClientEvent.RowTransform, "highlightGridLowStock");
 customerGrid.Bind(ClientEvent.ViewDialogUpdated, "highlightViewLowStock");
 
-@(await new DbNetSuiteCore.Control(HttpContext).Render(customerGrid))
+@(await DbNetSuiteCore.Control.Create(HttpContext).Render(customerGrid))
 ```
 Here we are are using the GridColumn class to specify which columns we want to display from the data source table and specifying some additional formatting information for that column. These will be covered in more detail in the API reference
 
@@ -130,13 +130,13 @@ customerGrid.ClientEvents[ClientEvent.RowSelected] = "setOrderTabLabel";
     </ul>
     <div class="tab-content" id="linkedGrids">
         <div class="tab-pane fade show active" id="customers" role="tabpanel" aria-labelledby="customers-tab">
-            @(await new DbNetSuiteCore.GridControl(HttpContext).Render(customerGrid))
+            @(await DbNetSuiteCore.Control.Create(HttpContext).Render(customerGrid))
         </div>
         <div class="tab-pane fade" id="orders" role="tabpanel" aria-labelledby="orders-tab">
-            @(await new DbNetSuiteCore.GridControl(HttpContext).Render(invoiceGrid))
+            @(await DbNetSuiteCore.Control.Create(HttpContext).Render(invoiceGrid))
         </div>
         <div class="tab-pane fade" id="orderdetails" role="tabpanel" aria-labelledby="orderdetails-tab">
-                @(await new DbNetSuiteCore.GridControl(HttpContext).Render(invoiceLineGrid))
+                @(await DbNetSuiteCore.Control.Create(HttpContext).Render(invoiceLineGrid))
         </div>
     </div>
 </div>
@@ -168,7 +168,7 @@ function setOrderDetailsTabLabel(grid, args) {
 DbNetSuiteCore will work with MVC in exactly the same way as Razor pages with the only difference being that you use the implict HttpContext reference you pass to the Render method is called **Context** instead of **HttpContext** e.g.
 ```razor
 ...
-  @(await new DbNetSuiteCore.GridControl(Context).Render(customerGrid))
+  @(await DbNetSuiteCore.Control.Create(Context).Render(customerGrid))
 ...
 ```
 
@@ -180,7 +180,6 @@ DbNetSuiteCore can be used with Blazor Server by simply using the Blazor namespa
 ```razor
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -229,6 +228,6 @@ Then in your Blazor server page
     customerGridModel.PageSize = 5;
 }
 
-@(new DbNetSuiteCore.Blazor.Control(httpContextAccessor.HttpContext).Render(customerGridModel).Result)
+@(DbNetSuiteCore.Blazor.Control.Create(httpContextAccessor).Render(customerGridModel))
 ```
-Note that the HttpContext that is passed to the Control method must be explicitly injected into the page
+Note that the **IHttpContextAccessor** that is passed to the Control method must be explicitly injected into the page. Note also that the **Render** method is not awaited as unlike Razor pages and MVC views Blazor does not support async methods when rendering a page.
