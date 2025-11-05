@@ -228,6 +228,6 @@ Then in your Blazor server page
     customerGridModel.PageSize = 5;
 }
 
-@(DbNetSuiteCore.Blazor.Control.Create(httpContextAccessor).Render(customerGridModel))
+@DbNetSuiteCore.Blazor.Control.Create(httpContextAccessor).Render(customerGridModel)
 ```
 Note that the **IHttpContextAccessor** that is passed to the Control method must be explicitly injected into the page. Note also that the **Render** method is not awaited as unlike Razor pages and MVC views Blazor does not support async methods when rendering a page.
