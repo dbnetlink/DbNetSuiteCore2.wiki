@@ -113,7 +113,7 @@ gridModel.ApiRequestHeaders["x-api-version"] = "2";
 ...
 ```
 ### ApiRequestParameters (Dictionary<string,string>)
-The **ApiRequestParameters ** property allows a request parameter value to be passed to a JSON API call. Only applies to the JSON data source type. The difference between putting the parameters directly into the Url in the [constructor](#Excel-and-JSON) and supplying then via the **ApiRequestParameters** is that they can be updated using the client-side API to refresh the grid data.
+The **ApiRequestParameters** property allows a request parameter value to be passed to a JSON API call. Only applies to the JSON data source type. The difference between putting the parameters directly into the Url in the [constructor](#Excel-and-JSON) and supplying then via the **ApiRequestParameters** is that they can be updated using the client-side API to refresh the grid data.
 ```c#
 ...
 var gridModel = new GridModel(DataSourceType.JSON, $"https://api.ratings.food.gov.uk/Establishments");
