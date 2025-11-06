@@ -326,7 +326,7 @@ apiGrid.JsonArrayProperty = "countries";
 				}
 			]
 		},
-	    \.\.\.
+	    ...
 }
 ```
 
