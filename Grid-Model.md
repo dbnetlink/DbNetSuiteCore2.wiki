@@ -326,23 +326,7 @@ apiGrid.JsonArrayProperty = "countries";
 				}
 			]
 		},
-	    ...
-	"meta": {
-		"dataSource": "API",
-		"extractDate": "2025-11-06T14:23:04.8183948+00:00",
-		"itemCount": 4,
-		"returncode": "OK",
-		"totalCount": 4,
-		"totalPages": 1,
-		"pageSize": 4,
-		"pageNumber": 1
-	},
-	"links": [
-		{
-			"rel": "self",
-			"href": "https://api.ratings.food.gov.uk/countries"
-		}
-	]
+	    \.\.\.
 }
 ```
 
