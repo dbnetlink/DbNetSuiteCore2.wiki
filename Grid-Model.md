@@ -308,25 +308,19 @@ When using JSON as a data source the assumption the whole data source is a JSON 
 
 ```c#
 ...
-apiGrid.JsonArrayProperty = "countries";
+countriesGrid.JsonArrayProperty = "countries";
 ...
 ```
 ```json
 {
-	"countries": [
-		{
-			"id": 1,
-			"name": "England",
-			"nameKey": "England",
-			"code": "",
-			"links": [
-				{
-					"rel": "self",
-					"href": "https://api.ratings.food.gov.uk/countries/1"
-				}
-			]
-		},
-	    ...
+    "countries": [
+    {
+	"id": 1,
+	"name": "England",
+	"nameKey": "England",
+	"code": "ENG"
+    },
+    ...
 }
 ```
 
