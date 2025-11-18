@@ -31,7 +31,7 @@ If you want to use server state management and want to offload the storage of th
   "UseDistributedServerCache": "true"
 }
 ```
-In your **program.cs** startup file you will then have something code like this
+In your **program.cs** startup file you will then have code something like this
 ```cs
 ...
 string redisServer = builder.Configuration.GetConnectionString("RedisServer");
