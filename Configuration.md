@@ -6,7 +6,8 @@ A number of **DbNetSuiteCore** features can be controlled by values in the **app
   "AllowConnectionString": "false",
   "UpdateDisabled": "false",
   "StateManagement": "Client",
-  "UseDistributedServerCache": "false"
+  "UseDistributedServerCache": "false",
+  "AesPassword" : ""
 }
 ```
 
@@ -45,4 +46,6 @@ if (string.IsNullOrEmpty(redisServer) == false)
 }
 ...
 ```
+## AesPassword
+By default Model state is encrypted by the built-in [data protection service](https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/using-data-protection). In some cases such as applications running in a load balanced container environment the data protection service requires you to configure a [key storage provider](https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/implementation/key-storage-providers) to persist the key across servers. If this is not available to your application you can switch to an alternate AES encryption service by specifying the password used for encryption/decryption in the configuration setting
 
