@@ -1,7 +1,6 @@
 A number of **DbNetSuiteCore** features can be controlled by values in the **appSettings.json** configuration file
 
 ```json
-},
 "DbNetSuiteCore": {
   "AllowConnectionString": "false",
   "UpdateDisabled": "false",
