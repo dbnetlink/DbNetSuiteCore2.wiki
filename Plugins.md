@@ -106,5 +106,41 @@ The **ICustomGridPlugin** plugin allows you to apply custom behaviour to the gri
 
 #### ValidateUpdate 
 
-The ValidateUpdate method can be used to introduce custom server-side validation for an editable grid
+The **ValidateUpdate** method can be used to introduce custom server-side validation for an [editable grid](Grid-Column#formcolumn-formcolumn). If implemented returning false from the method will prevent the update from being applied with a message shown to the user.
+
+In the following example we want to prevent a product record as being discontinued if the re-order level is greater than 0. We use the **ModifiedRows** property of the grid model to identify those rows that have been changed in the grid. It also uses the **FormValues** property to access the current values relevant to the validation. Setting the **InError** property of the ModifiedRow will highlight the row in error to the user.
+
+```c#
+ public class ProductEditGridCustomisation : ICustomGridPlugin
+ {
+     public bool ValidateUpdate(GridModel gridModel)
+     {
+         foreach (var row in gridModel.ModifiedRows.Keys)
+         {
+             var reorderLevel = Convert.ToInt32(gridModel.FormValues["reorderlevel"][row]);
+             var discontinued = Convert.ToBoolean(gridModel.FormValues["discontinued"][row]);
+
+             if (discontinued && reorderLevel > 0)
+             {
+                 gridModel.ModifiedRows[row].InError = true;
+             }
+         }
+
+         if (gridModel.ModifiedRows.Any(r => r.Value.InError))
+         {
+             gridModel.Message = "Re-order level must be zero for discontinued products";
+             return false;
+         }
+
+         return true;
+     }
+     public void Initialisation(GridModel gridModel)
+     {
+     }
+
+     public void TransformDataTable(GridModel gridModel)
+     {
+     }
+ }
+```
 
