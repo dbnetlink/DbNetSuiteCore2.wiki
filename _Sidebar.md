@@ -5,6 +5,7 @@
   * [MVC Views](Usage#mvc-views)
   * [Blazor Server](Usage#blazor-server)
 * [Configuration](Configuration)
+* [Plugins](Plugins)
 * [Components](Components)
   * [Grid Component](Grid-Component)
     * [Overview](Grid-Component#Overview)
