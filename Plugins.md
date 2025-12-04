@@ -155,6 +155,12 @@ The **TransformDataTable** method can be used to modify the DataTable after it h
 In the following example the **TransformDataTable** method is used to re-configure the data in the [Bathing Water Quality spreadsheet](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fassets.publishing.service.gov.uk%2Fmedia%2F69205a9da0e0fb4c2936ab72%2FEMBARGOED_EA_National_Bathing_Waters_Classification_Results_2025.ods&wdOrigin=BROWSELINK) for suitability for presentation in the grid control 
 
 ```c#
+...
+var bathingStatsGrid = new GridModel(DataSourceType.Excel, "https://assets.publishing.service.gov.uk/media/69205a9da0e0fb4c2936ab72/EMBARGOED_EA_National_Bathing_Waters_Classification_Results_2025.ods");
+bathingStatsGrid.CustomisationPlugin = typeof(BathingWatersPlugin);
+...
+```
+```c#
 public class BathingWatersPlugin : ICustomGridPlugin
 {
     public bool ValidateUpdate(GridModel gridModel)
