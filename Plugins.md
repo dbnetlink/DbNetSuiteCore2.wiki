@@ -102,13 +102,13 @@ namespace DbNetSuiteCore.Plugins.Interfaces
     }
 }
 ```
-The **ICustomGridPlugin** plugin allows you to apply custom behaviour to the grid control at particular points in the workflow of the grid control using a number of custom methods.
+The **ICustomGridPlugin** plugin allows you to apply custom behaviour to the grid control at particular points in the workflow of the grid control using a number of custom methods. All interface methods must be implemented by the plugin and any not required can either be empty, return a default value or throw a **NotImplementedException** exception (which will be ignored)
 
 #### ValidateUpdate 
 
-The **ValidateUpdate** method can be used to introduce custom server-side validation for an [editable grid](Grid-Column#formcolumn-formcolumn). If implemented returning false from the method will prevent the update from being applied with a message shown to the user.
+The **ValidateUpdate** method can be used to introduce custom server-side validation for an [editable grid](Grid-Column#formcolumn-formcolumn). If implemented returning false from the method will prevent the update from being applied with a message shown to the user. The method is called after all the built-in validation routines have been run and passed and just before the changes are applied.
 
-In the following example we want to prevent a product record as being discontinued if the re-order level is greater than 0. We use the **ModifiedRows** property of the grid model to identify those rows that have been changed in the grid. It also uses the **FormValues** property to access the current values relevant to the validation. Setting the **InError** property of the ModifiedRow will highlight the row in error to the user.
+In the following example we want to prevent a product record as being discontinued if the re-order level is greater than 0. We use the **ModifiedRows** property of the grid model to identify those rows that have been changed in the grid. It also uses the **FormValues** property to access the current values relevant to the validation. Setting the **InError** property of the modified row will highlight the row in error to the user. Setting the grid model **Message** property allows a custom error message to be provided instead of a generic message.
 
 ```c#
  public class ProductEditGridCustomisation : ICustomGridPlugin
@@ -143,4 +143,12 @@ In the following example we want to prevent a product record as being discontinu
      }
  }
 ```
+
+#### Initialisation 
+
+The **Initialisation** method can be used to make runtime changes to the initialisaton of the grid control just after the default initialisation.
+
+#### TransformDataTable
+
+The **TransformDataTable** method can be used to modify the DataTable after it has been loaded with data from the data source. This can be removal of certain rows or columns based on certain conditions or the modification, re-formatting or cleaning of column values.
 
