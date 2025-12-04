@@ -74,3 +74,17 @@ public class Laureate
     public string? share { get; set; }
 }
 ```
+We can then assign the Plugin to the grid control as follows 
+
+```C#
+var gridModel = new GridModel(DataSourceType.JSON, "https://api.nobelprize.org/v1/prize.json");
+
+gridModel.Columns = new List<GridColumn>()
+{
+        new GridColumn("Year") { Filter = FilterType.Distinct},
+        new GridColumn("Category") {  Filter = FilterType.Distinct},
+        new GridColumn("Laureates")
+};
+
+gridModel.JsonTransformPlugin = typeof(NobelPrizeTransform);
+```
