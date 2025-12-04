@@ -1,1 +1,76 @@
 # Plugins
+
+Plugins are a way of injecting custom server-side functionality by providing the type of a class to a control that implements one of a number of interfaces. The methods in these classes are invoked and passed a reference to the control model at runtime. The code within these classes can then be used to modify the behaviour of the control. 
+
+## Interfaces
+
+### IJsonTransformPlugin
+
+```c#
+namespace DbNetSuiteCore.Plugins.Interfaces
+{
+    public interface IJsonTransformPlugin    
+    {
+        public IEnumerable Transform(GridModel gridModel); 
+    }
+}
+```
+The **IJsonTransformPlugin** plugin allows you to transform a JSON data source from a file, end-point or string into a format that you want to provide as a data source for the grid control.
+
+As an example, take the following end-point [Nobel prize winners](https://[api.nobelprize.org/v1/prize.json](https://api.nobelprize.org/v1/prize.json))
+
+You can see from the data that there can be multiple winners for each prize and to display all the winners in a single cell we need to consolidate the winners of each prize into a single property that can be returned in the array of properties.
+
+To do this we first create a series of classes into which the source JSON can be de-serialised. We then get the root class to implement the **IJsonTransformPlugin** interface. This means adding a Transform method to the root class which will accept a reference to the grid model and return an IEnumerable. The Transform method will be invoked at runtime and transform the JSON data into an IEnumerable that contains the data we want to display in the grid control.
+
+```c#
+public class NobelLaureatesPlugin : IJsonTransformPlugin
+{
+    public List<NobelPrize>? prizes { get; set; }
+
+    public IEnumerable Transform(GridModel gridModel)
+    {
+        List<TransformedNobelPrizeList> list = (prizes ?? new List<NobelPrize>()).Select(p => new TransformedNobelPrizeList((p.year ?? string.Empty), (p.category ?? string.Empty), p.laureates ?? new List<Laureate>()) { }).ToList();
+        return list;
+    }
+}
+
+public class NobelPrize
+{
+    public string? year { get; set; }
+    public string? category { get; set; }
+    public List<Laureate>? laureates { get; set; }
+}
+
+public class TransformedNobelPrizeList
+{
+    public TransformedNobelPrizeList(string year, string category, List<Laureate> laureates)
+    {
+        this.year = year;
+        this.category = category;
+        this.laureates = LaureatesMarkUp(laureates);
+
+    }
+    public string? year { get; set; }
+    public string? category { get; set; }
+    public string? laureates { get; set; }
+
+    private string LaureatesMarkUp(List<Laureate> laureates)
+    {
+        if (laureates == null)
+        {
+            return string.Empty;
+        }
+        return $"{string.Join("", laureates.Select(l => $"<p><b>{l.surname}, {l.firstname}</b> - {(l.motivation??string.Empty).Replace("\"","")}</p>").ToList())}";
+    }
+}
+
+public class Laureate
+{
+    public string? id { get; set; }
+    public string? firstname { get; set; }
+    public string? surname { get; set; }
+    public string? motivation { get; set; }
+    public string? share { get; set; }
+}
+```
