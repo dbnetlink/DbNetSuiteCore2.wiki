@@ -146,10 +146,20 @@ function saveGridRef(sender, args)
 </script>
 ```
 ### Cache (bool)
-If set to true it will cache the data source in memory to improve performance. Only applies to the JSON data source type
+If set to true it will cache the data source in memory to improve performance. Only applies to the JSON and Excel data source types. By default data will only be cached for the instance of a grid for that user. If you want to cache data across all the instances of the grid across users then specify a value for the [CacheKey](#cachekey_string)
 ```c#
 ...
 ordersGrid.Cache = true;
+...
+```
+### CacheKey (string)
+Setting the **CacheKey** property to a unique value will allow the cached instance of the grid data to be available to all users of the grid control.
+```c#
+...
+var gridModel = new GridModel(DataSourceType.Excel, "http://ccgbcodni-cbcni.opendata.arcgis.com/datasets/42b6ad70a304442dbdb963974d44b433_0.csv") 
+{
+    CacheKey = "dd2ce447-589c-45aa-be9f-0b600b6466e4" 
+};
 ...
 ```
 ### Caption (string)
