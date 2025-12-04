@@ -88,3 +88,21 @@ gridModel.Columns = new List<GridColumn>()
 
 gridModel.JsonTransformPlugin = typeof(NobelPrizeTransform);
 ```
+
+### ICustomGridPlugin
+
+```c#
+namespace DbNetSuiteCore.Plugins.Interfaces
+{
+    public interface ICustomGridPlugin
+    {
+        public bool ValidateUpdate(GridModel gridModel);
+        public void Initialisation(GridModel gridModel);
+        public void TransformDataTable(GridModel gridModel);
+    }
+}
+```
+The **ICustomGridPlugin** plugin allows you to apply custom behaviour to the grid control at particular points in the workflow of the grid control using a number of custom methods.
+
+#### ValidateUpdate
+
