@@ -104,5 +104,7 @@ namespace DbNetSuiteCore.Plugins.Interfaces
 ```
 The **ICustomGridPlugin** plugin allows you to apply custom behaviour to the grid control at particular points in the workflow of the grid control using a number of custom methods.
 
-#### ValidateUpdate
+#### ValidateUpdate 
+
+The ValidateUpdate method can be used to introduce custom server-side validation for an editable grid
 
