@@ -58,6 +58,9 @@ var employeesGrid = new GridModel(DataSourceType.JSON, "c:\\users\\username\\doc
 ...
 var employeesGrid = new GridModel(DataSourceType.JSON, "https://myapi.com/getemployees");
 ...
+var bathingWatersGrid = new GridModel(DataSourceType.Excel, "https://assets.publishing.service.gov.uk/media/69205a9da0e0fb4c2936ab72/EMBARGOED_EA_National_Bathing_Waters_Classification_Results_2025.ods", "Class_Results");
+
+...
 ```
 For the Excel data source type the file extension can be xlsx, xls, ods (Open Document Spreadheet) or csv. The path to the file can be either relative (to the root of the web site) or absolute (file system) or in the case of a JSON file an absoute URL. For JSON data sources the url can point to to a JSON file or an end-point that serves JSON
 
