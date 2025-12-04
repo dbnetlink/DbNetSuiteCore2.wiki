@@ -157,6 +157,7 @@ In the following example the **TransformDataTable** method is used to re-configu
 ```c#
 ...
 var bathingStatsGrid = new GridModel(DataSourceType.Excel, "https://assets.publishing.service.gov.uk/media/69205a9da0e0fb4c2936ab72/EMBARGOED_EA_National_Bathing_Waters_Classification_Results_2025.ods");
+bathingStatsGrid.SheetName = "Class_Results";
 bathingStatsGrid.CustomisationPlugin = typeof(BathingWatersPlugin);
 ...
 ```
@@ -173,7 +174,6 @@ public class BathingWatersPlugin : ICustomGridPlugin
     public void TransformDataTable(GridModel gridModel)
     {
         DataTable dataTable = gridModel.Data;
-
 
         switch (gridModel.SheetName)
         {
@@ -308,4 +308,23 @@ public class BathingWatersPlugin : ICustomGridPlugin
     }
 }
 ```
+### ICustomFormPlugin
+
+```c#
+namespace DbNetSuiteCore.Plugins.Interfaces
+{
+    public interface ICustomFormPlugin
+    {
+        public bool ValidateUpdate(FormModel formMode);
+        public bool ValidateDelete(FormModel formMode);
+        public bool ValidateInsert(FormModel formMode);
+        public void Initialisation(FormModel formMode);
+        public void CustomCommit(FormModel formMode);
+    }
+}
+```
+The **ICustomFormPlugin** plugin allows you to apply custom behaviour to the form control at particular points in the workflow of the form control using a number of custom methods. All interface methods must be implemented by the plugin and any not required can either be empty, return a default value or throw a **NotImplementedException** exception (which will be ignored)
+
+#### ValidateUpdate
+The **ValidateUpdate** method
 
