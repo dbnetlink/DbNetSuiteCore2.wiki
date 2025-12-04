@@ -478,6 +478,8 @@ Controls the availability of the Search Dialog button in the toolbar. Set to tru
 invoiceLineGridModel.Search = true;
 ...
 ```
+### SheetName (string)
+When using a spreadsheet as a data source the first sheet will be used by default. If the spreadsheet contains multiple sheets you can specify the name of the sheet you can to use with this property.
 ### ToolbarPosition ([ToolbarPosition](#ToolbarPosition))
 Specifies the position or absence of the Grid toolbar. Default is Top
 ```c#
