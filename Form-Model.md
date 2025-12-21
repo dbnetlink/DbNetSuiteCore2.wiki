@@ -340,6 +340,9 @@ Defines the type of client-side event when linking client-side methods to form e
 
 * Initialised
 * RecordLoaded
+* RecordUpdated
+* RecordInserted
+* RecordDeleted
 * ValidateUpdate
 * ValidateDelete
 * ConfigureHtmlEditor
