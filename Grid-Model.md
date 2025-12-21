@@ -218,6 +218,9 @@ productsGrid.Columns = new List<GridColumn>() {
 };
 ...
 ```
+### Copy(bool)
+Show/hide the copy to clipboard button in the toolbar
+
 ### DatabaseName (string)
 Specifies the name of the MongoDB database. MongoDB only.
 
@@ -243,6 +246,9 @@ When set to true the grid will only be loaded when it becomes visible. For examp
     }
 </div>
 ```
+### Export(bool)
+Show/hide the export button and format options in the toolbar
+
 ### FixedFilter (string)
 Defines a filter that restricts the rows returned to the grid. All searching and filtering done in grid is in the context of this filter. For RDBMS data sources the property can used in conjunction with the FixedFilterParameters property which makes it easier to use non-string data types such as dates in the filter
 ```c#
