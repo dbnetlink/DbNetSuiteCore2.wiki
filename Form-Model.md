@@ -280,6 +280,15 @@ This event is fired once after the form control first loads.
 ### RecordLoaded
 This event is fired every time a record is loaded.
 
+### RecordDeleted
+This event is fired after a record is deleted.
+
+### RecordInserted
+This event is fired after a record is inserted.
+
+### RecordUpdated
+This event is fired after a record is updated.
+
 ### ValidateUpdate
 This event is invoked before a record is updated or added and allows for some custom client-side validation. You can use the [formControlValue](#) method to get the current value of the column in the form. Validation is deemed to have failed if the client-side [highlightError](#) method is called or the message property is set to a value. If validation fails then the update is cancelled.
 
