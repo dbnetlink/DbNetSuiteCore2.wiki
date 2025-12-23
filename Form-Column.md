@@ -350,3 +350,10 @@ Used to force the casing of entered text to be upper or lower case
 new FormColumn("CustomerID") { TextTransform = TextTransform.Uppercase, MaxLength = 5},
 ...
 ```
+### Unique(bool)
+When set to true the Unique property will validate the entered value for uniqueness amongst the existing values
+```c#
+...
+new FormColumn("Type") { UniqueId = true },
+...
+```
