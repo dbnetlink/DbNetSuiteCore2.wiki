@@ -284,7 +284,20 @@ This event is fired every time a record is loaded.
 This event is fired after a record is deleted.
 
 ### RecordInserted
-This event is fired after a record is inserted.
+This event is fired after a record is inserted. If the primary key is auto-incremented the value for the record just inserted can be accessed via the **autoincrementValue** property on the second args parameter passed to the method
+
+```cs
+...
+categoriesForm.ClientEvents[FormClientEvent.RecordInserted] = "showId";
+...
+```
+
+```js
+function showId(sender, args)
+{
+    alert(args.autoincrementValue)
+}
+...
 
 ### RecordUpdated
 This event is fired after a record is updated.
