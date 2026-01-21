@@ -343,6 +343,9 @@ countriesGrid.JsonArrayProperty = "countries";
 }
 ```
 
+### JsonTransformPlugin (Type)
+Allows the type of a [Plugin](plugins) class that implements the [IJsonTransformPlugin](plugins#IJsonTransformPlugin) interface to be associated with the data source
+
 ### LinkedControl (ComponentModel)
 The LinkedControl property allows a child control (grid or form) to be assigned to a parent grid. The parent grid must define a column as a PrimaryKey and the child control must define the column to be matched against as a ForeignKey
 ```razor
