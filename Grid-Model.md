@@ -246,6 +246,10 @@ When set to true the grid will only be loaded when it becomes visible. For examp
     }
 </div>
 ```
+
+### CustomisationPlugin (Type)
+Allows a [Plugin](plugins) class that implements the [ICustomisationPlugin](plugins#ICustomisationPlugin) interface to be associated with grid control via its Type. At runtime the class is created and can alter the behaviour of the control by implementing any of the methods defined in the interface.
+
 ### Export(bool)
 Show/hide the export button and format options in the toolbar
 
