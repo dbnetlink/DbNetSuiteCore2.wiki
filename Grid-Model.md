@@ -344,7 +344,7 @@ countriesGrid.JsonArrayProperty = "countries";
 ```
 
 ### JsonTransformPlugin (Type)
-Allows the type of a [Plugin](plugins) class that implements the [IJsonTransformPlugin](plugins#IJsonTransformPlugin) interface to be associated with the data source
+Allows a [Plugin](plugins) class that implements the [IJsonTransformPlugin](plugins#IJsonTransformPlugin) interface to be associated with grid control via its Type. At runtime the class is created and the code in the *Transform* method applied to the de-serialized JSON to create a new IEnumerable that is then used as the data source for the grid.
 
 ### LinkedControl (ComponentModel)
 The LinkedControl property allows a child control (grid or form) to be assigned to a parent grid. The parent grid must define a column as a PrimaryKey and the child control must define the column to be matched against as a ForeignKey
