@@ -6,13 +6,13 @@ using DbNetSuiteCore.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDbNetSuiteCore();  // Add DbNetSuiteCore
+builder.Services.AddDbNetSuiteCore();  // ✅ Add DbNetSuiteCore
 
 builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
-app.UseDbNetSuiteCore(); // Use DbNetSuiteCore
+app.UseDbNetSuiteCore();  // ✅ Use DbNetSuiteCore
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
