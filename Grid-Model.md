@@ -5,7 +5,6 @@ They can be grouped by the type of data source used as follows:
 
 * Relational Database
 * Excel/JSON
-* MongoDB
 * File System
 
 #### Relational Database 
@@ -75,22 +74,6 @@ var gridModel = new GridModel(DataSourceType.JSON, System.Text.Json.JsonSerializ
 ...
 ```
 
-#### MongoDB
-The constructor for MongoDB is similar to that for relational databases except that the database name must be suppled as an additional property
-
-* dataSourceType ([DataSourceType](grid-model#datasourcetype)) - MongoDB
-* connectionAlias (string) - The connection to the MongoDB server (either as a connection alias or the full url)
-* tableName (string) - The name of the MongoDB database collection
-
-In addition the name of the MongoDB database must be supplied in the additional [DatabaseName](#DatabaseName-string) property.
-
-```c#
-...
-var moviesGrid = new GridModel(DataSourceType.MongoDB, "MongoDb(remote)", "movies") { DatabaseName = "sample_mflix" };
-...
-var ordersGrid = new GridModel(DataSourceType.MongoDB, "mongodb://localhost:27017/", "Orders") { DatabaseName = "Northwind" };
-...
-```
 #### File System
 The constructor when using the File system as a data source require the data source type and the path to the root folder
 
@@ -221,10 +204,6 @@ productsGrid.Columns = new List<GridColumn>() {
 ### Copy(bool)
 Show/hide the copy to clipboard button in the toolbar
 
-### DatabaseName (string)
-Specifies the name of the MongoDB database. MongoDB only.
-
-var moviesGrid = new GridModel(DataSourceType.MongoDB, "MongoDb(remote)", "movies") { DatabaseName = "sample_mflix" };
 ### DeferredLoad (bool)
 When set to true the grid will only be loaded when it becomes visible. For example, if you have have a tabbed interface with a grid control shown on each tab then the grid will only load when the tabe is selected. This can be helpful in reducing the load on the server in some situations.
 
@@ -258,14 +237,7 @@ Defines a filter that restricts the rows returned to the grid. All searching and
 ```c#
 var gridModel = new GridModel(DataSourceType.FileSystem, "/data/excel") { FixedFilter = "(IsDirectory = 1 or Extension in ('xlsx','xls','csv'))" };
 ```
-For MongoDB the filter must be expressed in the form of JSON that can be deserialized into a BsonDocument
-```c#
-...
-customersGrid.FixedFilter = "{\"Country\": {\"$eq\": \"USA\"}}"; // Country = 'USA'
-...
-customersSelect.FixedFilter = "{\"CompanyName\": {\"$regex\": \"^b\", \"$options\": \"i\"}}"; // Company name starts with 'b'
-...
-```
+
 ### FixedFilterParameters (List<[DbParameter](models#dbparameter)>)
 Used in conjunction with the FixedFilter property to supply a parameterised filter which makes it easier to define filter values such as dates
 ```c#
@@ -763,7 +735,6 @@ Defines the type of data source used for the control
 * PostgreSql
 * Oracle
 * Excel
-* MongoDB
 ```c#
 ...
 var employeeGrid = new GridModel(DataSourceType.MSSQL, "AdventureWorks", "HumanResources.Employee");
@@ -773,8 +744,7 @@ var employeeGrid = new GridModel(DataSourceType.PostgreSql, "Chinook", "Employee
 var superstoreGrid = new GridModel(DataSourceType.Excel, "/data/excel/stats.xlsx", "sheet5");
 ...
 var designImagesGrid = new GridModel(DataSourceType.FileSystem, "/Images/Products/Designs");
-...
-var ordersGrid = new GridModel(DataSourceType.MongoDB, "mongodb://localhost:27017/", "Orders") { DatabaseName = "Northwind" };
+
 ...
 ```
 ### FileSystemColumn
