@@ -17,9 +17,6 @@ new GridColumn("[Customer ID]"),
 // Columns can also be combined using the syntax appropriate for the database
 new GridColumn("coalesce(Address,'') || ', ' || coalesce(City,'')"),
 ...
-// For MongoDB only you can use the dot notation to navigate the JSON heirarchy 
-new GridColumn("tomatoes.viewer.rating")
-...
 // For the FileSystem data source use the only you can use the FileSystemColumn enum for a pre-defined list of column names 
 new GridColumn(FileSystemColumn.Name.ToString())
 ...
