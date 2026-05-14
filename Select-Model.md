@@ -6,7 +6,6 @@ They can be grouped by the type of data source used as follows
 
 * [Relational Database](https://github.com/v1/docs/constructors#mssql-postgresql-mysql-and-sqlite)
 * [Excel/JSON](https://github.com/v1/docs/constructors#excel-and-json)
-* [MongoDB](https://github.com/v1/docs/constructors#mongodb)
 * [File System](https://github.com/v1/docs/constructors#file-system)
 
 ### Relational Database
@@ -71,20 +70,7 @@ List<NobelPrizeLaureate> transformedList = nobelPrizes.prizes.Where(p => p.laure
 var nobelPrizeSelect = new SelectModel(DataSourceType.JSON, System.Text.Json.JsonSerializer.Serialize(transformedList));
 ...
 ```
-### MongoDB
-The constructor for MongoDB is similar to that for relational databases except that the database name must be suppled as an additional property
 
-* dataSourceType ([DataSourceType](select-model#DataSourceType)) - MongoDB
-* connectionAlias (string) - The connection to the MongoDB server (either as a connection alias or the full url)
-* tableName (string) - The name of the MongoDB database collection
-
-In addition the name of the MongoDB database must be supplied in the additional DatabaseName property.
-```cs
-...
-var moviesSelect = new SelectModel(DataSourceType.MongoDB, "MongoDb(remote)", "movies") { DatabaseName = "sample_mflix" };
-...
-var ordersSelect = new SelectModel(DataSourceType.MongoDB, "mongodb://localhost:27017/", "Orders") { DatabaseName = "Northwind" };
-...
 ```
 ### File System
 The constructor when using the File system as a data source require the data source type and the path to the root folder
@@ -205,11 +191,6 @@ function showEmployee(selectControl, args) {
 </script>
 ```
 
-### DatabaseName (string)
-Specifies the name of the MongoDB database. MongoDB only.
-```cs
-var moviesSelect = new SelectModel(DataSourceType.MongoDB, "MongoDb(remote)", "movies") { DatabaseName = "sample_mflix" };
-```
 ### Distinct (bool)
 If set to true the options return from the data source will only contain distinct (de-duplicated) values
 ```cs
@@ -224,14 +205,6 @@ var customerSelect = new SelectModel(DataSourceType.SQLite, "Northwind(sqlite)",
 Defines a filter that restricts the rows returned to the grid. All searching and filtering done in grid is in the context of this filter. For RDBMS data sources the property can used in conjunction with the FixedFilterParameters property which makes it easier to use non-string data types such as dates in the filter
 ```cs
  var excelFileSelect = new SelectModel(DataSourceType.FileSystem, "/data/excel") { FixedFilter = "(IsDirectory = 1 or Extension in ('xlsx','xls','csv'))" };
-```
-For MongoDB the filter must be expressed in the form of JSON that can be deserialized into a BsonDocument
-```cs
-...
-customersSelect.FixedFilter = "{\"Country\": {\"$eq\": \"USA\"}}"; // Country = 'USA'
-...
-customersSelect.FixedFilter = "{\"CompanyName\": {\"$regex\": \"^b\", \"$options\": \"i\"}}"; // Company name starts with 'b'
-...
 ```
 ### FixedFilterParameters (List<[DbParameter](models#dbparameter)>)
 Used in conjunction with the FixedFilter property to supply a parameterised filter which makes it easier to define filter values such as dates
