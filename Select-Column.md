@@ -16,9 +16,6 @@ new SelectColumn("[Customer ID]"),
 // Columns can also be combined using the syntax appropriate for the database
 new SelectColumn("coalesce(Address,'') || ', ' || coalesce(City,'')"),
 ...
-// For MongoDB only you can use the dot notation to navigate the JSON heirarchy 
-new SelectColumn("tomatoes.viewer.rating")
-...
 // For the FileSystem data source use the only you can use the FileSystemColumn enum for a pre-defined list of column names 
 new SelectColumn(FileSystemColumn.Name.ToString())
 ...
