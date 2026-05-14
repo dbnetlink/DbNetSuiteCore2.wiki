@@ -8,7 +8,6 @@ Welcome to **DbNetSuiteCore** a data driven web reporting component for **.Net**
 * PostgreSQL
 * Oracle
 * MySQL
-* MongoDB
 * SQLite
 * Excel(xlsx,xls, csv)
 * JSON
